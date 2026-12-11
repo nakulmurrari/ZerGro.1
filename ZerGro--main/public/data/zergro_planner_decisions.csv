@@ -1,0 +1,3 @@
+Decision,Recommended,Planner quantity,Expected waste at S001,Expected waste at S002,Expected shortage at S002,Total expected waste
+Approved,5,5,15,0,0,15
+Rejected,5,0,20,0,5,20

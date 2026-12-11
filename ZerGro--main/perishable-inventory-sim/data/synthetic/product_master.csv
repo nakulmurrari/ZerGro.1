@@ -1,0 +1,11 @@
+sku_id,product_name,category,shelf_life_days,cost_price,selling_price,base_daily_demand
+P001,Milk,Dairy,5,25,32,50
+P002,Bread,Bakery,3,30,45,40
+P003,Banana,Fruit,5,30,45,35
+P004,Tomato,Vegetable,6,20,35,30
+P005,Apple,Fruit,14,100,150,25
+P006,Yogurt,Dairy,10,20,30,30
+P007,Spinach,Vegetable,3,10,20,20
+P008,Strawberry,Fruit,4,60,90,15
+P009,Carrot,Vegetable,10,30,50,25
+P010,Mushroom,Vegetable,5,40,60,15

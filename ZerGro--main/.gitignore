@@ -1,0 +1,38 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Backup folders and files
+*_backup/
+*_backup.py
+*_backup.ts
+*_backup.tsx
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+
+# Database dumps
+*.sql
+*.dump

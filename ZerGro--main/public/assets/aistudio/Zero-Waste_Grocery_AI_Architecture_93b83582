@@ -1,0 +1,211 @@
+﻿Zero-Waste Grocery: Agentic AI Guide, Software UI References, and Input Architecture
+Zero-waste grocery management using agentic AI coordinates five specialized software agents—focused on demand, freshness, replenishment, markdowns, and inter-store transfers—through a central optimization engine so supermarkets can keep shelves stocked without letting perishable food spoil1. Rather than relying on static reorder rules or waiting until the final day of shelf life to slash prices, an agentic proof of concept (POC) continuously forecasts short-term SKU-store demand, scores batch-level spoilage risk, weighs competing rescue actions against truck capacity and margin rules, and presents ranked, evidence-backed recommendations for a human planner to approve, modify, or reject1.
+For software UI design, the reference ZERGRO architecture specifies the planner dashboard's decision fields without providing graphical screenshots or wireframes2; however, production grocery AI platforms—specifically Afresh3, RELEX Solutions4, and Crisp5—provide direct visual references for order-writing screens, expiration alerts, agent status cards, and override diagnostics. To implement all nine data inputs required by your abstract without commercial licensing costs, the POC can combine public retail datasets (FreshRetailNet-50K6, Corporación Favorita7, and Walmart M58), free weather APIs (Open-Meteo9), and synthetic batch-level ERP, WMS, and waste generators persisted in PostgreSQL1.
+Basic Concept and Multi-Agent Architecture
+Perishable departments suffer far higher losses than center-store aisles because product quality decays rapidly while customer demand shifts daily with weather, promotions, and local events1. Globally, UNEP (2024) reported 1.05 billion tonnes of food waste in 2022—including 131 million tonnes at the retail level—while NABCONS (2022) estimated annual fruit and vegetable losses in India at 19.33 million tonnes, or roughly ₹57,004 crore, as cited in the ZERGRO technical documentation1. In the United States, ReFED reports that produce accounts for 33.1% of unsold retail food, ahead of fresh meat and seafood at 13.6% and dairy and eggs at 11%11. Departmental shrink figures from FMI's 2019 Food Industry Speaks report (cited by Digimarc) highlight the same operational gap: shrink reaches 8.7% in deli, 8.5% in bakery, 7.6% in seafood, and 5.7% in meat, compared with 1.2% in dry grocery10.
+Conventional grocery planning fails to curb this waste for three structural reasons. First, point-of-sale (POS), warehouse management (WMS), pricing, and waste records often sit in disconnected or delayed systems, obscuring how much sellable shelf life remains on each store shelf1. Second, standard POS sales logs suffer from stockout-induced demand censoring: once an item sells out mid-day, subsequent hours record zero sales rather than unmet customer demand, causing simple historical-average models to under-order popular items13. Third, static First-In, First-Out (FIFO) rotation paired with end-of-day markdowns reacts too late, typically recovering under 20% of product margin on the final day before expiry1.
+An agentic AI architecture addresses these failure modes by treating remaining shelf life as a depreciating resource and separating analysis across five autonomous agents that submit competing action bids to a central Shelf-Life Exchange orchestrator (implemented in ZERGRO using Google OR-Tools)1. Because all five agents compete for the same limited delivery trucks, shelf space, and markdown budgets, the orchestrator selects the single highest-value action per affected SKU and store while enforcing business rules, such as permitting inter-store transfers only when net rescued value exceeds logistics costs2.
+
+
+Component
+	Primary Role
+	Key Signals Evaluated
+	Output and Business Constraints
+	Demand Agent
+	Forecasts short-term SKU-store demand and corrects for censored stockout hours1
+	Historical POS sales, prices, promotions, weather, holidays, local events1
+	Short-term demand forecast and confidence bounds1
+	Freshness Agent
+	Estimates remaining batch shelf life and spoilage risk1
+	Receipt timestamps, expiry dates, storage conditions, decay kinetics1
+	Spoilage risk score; early alerts 48–72 hours prior to expiry2
+	Replenishment Agent
+	Detects likely stockouts and proposes restocking orders1
+	Demand forecast, net sellable stock, delivery lead times, pack sizes, MOQs2
+	Order quantity, delivery timing, and bid based on avoided lost-sale risk1
+	Markdown Agent
+	Proposes dynamic price discounts to accelerate sell-through of aging stock1
+	Remaining shelf life, sales velocity, discount response1
+	Recommended markdown tier, start timing, and expected margin recovery1
+	Inter-Store Transfer Agent
+	Identifies cross-store stock imbalances to move surplus batches to high-demand stores1
+	Store-level surplus vs. deficit, remaining shelf life, transfer distance1
+	Transfer quantity, origin/destination stores, gated on net value exceeding logistics cost2
+	Shelf-Life Exchange (Orchestrator)
+	Resolves competing agent bids under network constraints1
+	All agent bids, truck capacity, shelf space, markdown budget limits1
+	Single ranked action per SKU-store with a < 1.8 seconds target batch cycle latency1
+	Rehearsal Engine and HITL Dashboard
+	Stress-tests conditional rescue plans and captures human planner decisions1
+	Simulated demand shocks, delivery delays, temperature spikes, planner edits1
+	Ranked proposals with supporting evidence; approve, modify, or reject logs1
+	In ZERGRO's 30-day internal Rehearsal Engine benchmark—covering 3 simulated regional stores, 50 produce SKUs, and over 1,200 batches subjected to demand shocks, delivery delays, and temperature spikes—the multi-agent system reduced perishable waste by 38.4% (from 18.5% to 11.4% of stock), cut stockouts by 44.6% (from 9.2% to 5.1% of SKUs), and lifted retained gross margin by 6.5 percentage points (from 68.0% to 74.5%) compared with static FIFO rules1. Across at-risk batches in that simulation, 42% sold at full price via demand matching, 34% cleared via dynamic markdowns (recovering 40–60% margin), and 16% were rescued through inter-store transfers, leaving 8% unavoidable residual spoilage1. Because these gains reflect ZERGRO's own simulated benchmark rather than an independent store trial, they represent target POC behavior; live grocery rollouts face higher integration overhead, imperfect POS/WMS feeds, and real-time compute demands1.
+Reference Software Designs and Visual Links
+No graphical screenshots or UI wireframes are included in the ZERGRO specification2. Instead, the design defines what the human-in-the-loop (HITL) dashboard must surface for planners: ranked actions across replenishment, store transfers, markdowns, and exception alerts, paired with expected financial value, confidence scores, shared resource usage, triggering conditions, and plain-language decision reasons2. Commercial fresh-retail AI platforms illustrate how these concepts translate into real software screens.
+Afresh structures its fresh suite around unified department order-writing, multi-run production schedules for bakery and deli items, and mobile/tablet workflows built to handle random-weight and case-to-unit conversions3. Rather than overwhelming store managers with raw statistical tables, Afresh displays compact agentic workflow status cards—such as "Opprtunity buy accepted +1.5% margins", "Production plan generated Ready by: 8am", and "Store order submitted Produce | Complete"—backed by item-level batch telemetry strings (ITEM=CROISSANT_BUTTER BATCH=06:00 CONF=0.89 REC_ORDER=64)3. Across its customer footprint of over 12,800 departments, Afresh reports in vendor materials a 25% shrink reduction, 3% sales growth, 7% higher inventory turns, and 40% faster ordering versus legacy computer-assisted ordering3.
+RELEX Solutions demonstrates how enterprise software bridges corporate planners and store-floor execution4. Its Fresh Expiration Management interface pairs a Store Aisle Map with a severity overlay and an AI-generated Date Limit for Consumption (DLC) briefing so floor associates walk directly to near-expiry shelves, choose a structured action (markdown, withdraw, or donate), and print discount labels immediately4. For supply-chain analysts, RELEX's Planner Diagnostics view logs every manual forecast or order override alongside mandatory reason codes, scoring whether human edits saved money or introduced bias4.
+Crisp (through its UNFI Insights platform and Shelf Engine automated ordering tool, deployed by Dollar General across roughly 3,000 stores following a 400+ store pilot) highlights distribution-level spoilage analytics5. Its spoilage dashboard tracks "weeks on hand" versus "weeks to expiration" alongside geospatial distribution heat maps and conversational AI Agents that run automated "Missions," with vendor case studies claiming a 50% markdown reduction for ZURU Group and zero expected waste for Chosen Foods on UNFI Insights5. While Crisp publishes a visual of its AI Agents interface, direct screenshots of its internal UNFI spoilage table are not exposed in the cited article5.
+
+
+Platform
+	UI Screen or Component
+	Visual and Functional Pattern
+	Reference Image URL
+	Afresh
+	Store Ordering
+	Unified ordering grid handling bulk fresh, random weights, and case-to-unit conversions3
+	https://framerusercontent.com/images/gWPFo2IGi19AndQ6mJaTZfD7IVY.png?width=1000&height=1000
+	Afresh
+	Production Planning
+	Multi-batch daily production schedule keeping fresh cases full through peak hours without end-of-day shrink3
+	https://framerusercontent.com/images/pKGukHD9QgwtVLCdtLeYObWNgnw.png?width=1000&height=1000
+	Afresh
+	Period Ending Inventory
+	Intelligent item-level stock estimate screen allowing staff to verify counts quickly3
+	https://framerusercontent.com/images/2lbdfTZHwjRRiObDiEMwndCxCw0.png?width=1000&height=1000
+	Afresh
+	Opportunity Buy Card
+	Agentic status card displaying autonomous purchase action and +1.5% margins badge3
+	https://framerusercontent.com/images/SQktP9Kk4RTuVXGqhLSNUIVuE.png?width=264&height=264
+	Afresh
+	Production Plan Card
+	Automated workflow readiness status badge (Ready by: 8am)3
+	https://framerusercontent.com/images/yupWbUNoN2bwMWL51nYITN9Z9fg.png?width=264&height=264
+	Afresh
+	Store Order Badge
+	Automated category order submission status indicator (Produce | Complete)3
+	https://framerusercontent.com/images/wloYCjFdsNcXOPflr0UkpmP38.png?width=264&height=264
+	RELEX
+	Store Operations UI
+	Single desktop/tablet interface displaying fresh replenishment recommendations and insights4
+	https://s32519.pcdn.co/wp-content/uploads/2024/03/Store-operations-1024x684.png
+	RELEX
+	RELEX Mobile App
+	Mobile store-floor workspace for stock checks, counts, and fresh exception alerts4
+	https://s32519.pcdn.co/wp-content/uploads/2024/03/RELEX-Mobile-Replenishment_Nov-2025-1024x1024.png
+	RELEX
+	Expiration Data View
+	On-hand batch expiry tracking flagging near-expiration items for proactive markdowns or force-outs4
+	https://s32519.pcdn.co/wp-content/uploads/2021/07/fresh-inventory-3-1-1024x1024.png
+	RELEX
+	Cost-Benefit Optimization
+	Trade-off visualization weighing spoilage risk against lost-sales margin risk4
+	https://s32519.pcdn.co/wp-content/uploads/2021/07/fresh-inventory-2-1-1024x1024.png
+	RELEX
+	Store Support AI Agent
+	Embedded conversational agent explaining order quantities and troubleshooting alerts4
+	https://s32519.pcdn.co/wp-content/uploads/2021/07/Agents-09-Mobile-Store-Support-Agent-1024x1024.png
+	RELEX
+	ML Forecast Accuracy
+	Demand driver attribution and short-term forecast accuracy visuals4
+	https://s32519.pcdn.co/wp-content/uploads/2021/07/fresh-inventory-5-1-1024x1024.png
+	Crisp
+	Crisp AI Agents
+	Conversational and mission-driven agent workspace for retail alerts and execution5
+	https://www.gocrisp.com/wp-content/uploads/2026/02/crispblog_aiagents2026-1024x685.webp
+	To build your POC Planner Dashboard in React1, organize the interface around four linked panels modeled on these commercial patterns: an executive KPI header comparing multi-agent waste, stockouts, and margin against a static FIFO baseline1; a ranked Recommendation Queue listing SKU, store, action type, timing, quantity or markdown percentage, confidence, expected value, resource usage, trigger evidence, and Approve / Modify / Reject controls with reason-code logging2; a Batch Freshness and Demand Inspector displaying stockout-adjusted demand forecasts alongside batch expiry windows1; and a Simulated System & Feedback Log auditing ERP, WMS, and POS events alongside planner overrides1.
+Data Inputs to Implement for the Proof of Concept
+Your abstract requires nine operational and contextual data streams—historical sales, inventory, receipts, prices, promotions, waste, product shelf-life, weather, and local events—plus configurable business rules for the orchestrator. In ZERGRO's architecture, these signals flow from four simulated connectors (POS & In-Store Sales, ERP & Master Data, WMS & Logistics, and External/E-commerce feeds) into a central PostgreSQL database1. Because no open retail dataset includes batch-level expiry receipts, cold-chain excursions, or inter-store transfer costs, the cleanest POC implementation pairs public benchmarks with a deterministic synthetic retail simulator.
+
+
+Abstract Input Stream
+	Target Source System
+	Public Dataset / API Fields (Exact Schema)
+	Synthetic Fields to Generate in Simulator
+	Historical Sales
+	POS & In-Store Sales1
+	FreshRetailNet-50K: city_id, store_id, product_id, dt, sale_amount, hours_sale, hours_stock_status, stock_hour6_22_cnt6; Favorita: date, store_nbr, item_nbr, unit_sales7
+	Simulated daily POS sales ticks driven by uncensored demand and active markdown tiers1
+	Inventory
+	WMS / Store Inventory1
+	Not available at batch level in public datasets
+	Batch-level on-hand quantity, batch ID, age bucket, shelf capacity, and storage zone initialized from sales inflows1
+	Receipts
+	WMS & Logistics1
+	Not available in public datasets
+	Purchase order ID, receipt timestamp, received quantity, unit cost, and supplier delivery-delay shocks1
+	Prices
+	ERP & Master Data1
+	Walmart M5: sell_prices (store_id, item_id, wm_yr_wk, sell_price)8
+	Base retail price, unit cost, gross margin, and allowed markdown tier percentages1
+	Promotions
+	POS / Merchandising1
+	FreshRetailNet-50K: discount, activity_flag6; Favorita: onpromotion7
+	Active promotional flag, promo depth, and scheduled dynamic markdown flags1
+	Waste
+	Store Ops / Waste Log1
+	Not available in public datasets
+	Expired quantity, spoilage reason code, and lost cost logged automatically whenever batch age exceeds remaining shelf life1
+	Product Shelf-Life
+	ERP Master + Cold Chain1
+	Favorita: items.csv (family, class, perishable)7; FreshRetailNet-50K: category hierarchy (first/second/third_category_id)6
+	Nominal category shelf life (hours/days), batch expiry timestamp, and simulated storage temperature spikes1
+	Weather
+	External Weather API1
+	Open-Meteo: temperature_2m, relative_humidity_2m, precipitation, rain, wind_speed_10m, weather_code9; FreshRetailNet-50K: precpt, avg_temperature, avg_humidity, avg_wind_level6
+	Optional extreme weather disruption flags for Rehearsal Engine scenarios1
+	Local Events
+	Calendar / External1
+	Favorita: holidays_events.csv21; FreshRetailNet-50K: holiday_flag6; M5: calendar8
+	Synthetic store-vicinity local event flags (e.g., festivals, sports, weekend surges)1
+	Network & Business Rules
+	Orchestrator Config2
+	Not available in public datasets
+	Inter-store transit time and logistics cost matrix, daily truck capacity, shelf space caps, and markdown budget limits1
+	Three implementation nuances determine whether these inputs yield realistic agent behavior:
+1. Prioritize FreshRetailNet-50K for Stockout-Aware Demand Modeling: Released in May 2025 under a CC BY 4.0 license, FreshRetailNet-50K provides 50,000 store-product 90-day time series (4.85 million rows across 898 stores and 865 perishable SKUs, though the accompanying technical paper reports 863 SKUs) with hourly sales (hours_sale) and explicit hourly stockout indicators (hours_stock_status)6. Because stockouts follow a pronounced diurnal cycle—falling below 2% after 6:00 AM restocking and peaking at 26% by 8:00 PM15—your Demand Agent can separate true demand from censored zero-sales hours, unlike daily datasets such as Corporación Favorita where zero-sale days lack stockout flags7. Analysis of FreshRetailNet-50K also shows that deeper price cuts amplify stockouts (regression coefficient −0.046 on discount factor where lower values represent deeper discounts,   ), rainfall drives higher stockouts (coefficient 0.108,   ), and higher temperatures increase frozen stockouts (coefficient 0.065,   ) while lowering meat, poultry, and egg shortages (coefficient −0.067,   )6.
+2. Use Open-Meteo for Live Forecasts and Leak-Free Backtesting: Open-Meteo requires no API key or authentication for non-commercial use up to 10,000 daily calls under CC BY 4.0 and returns JSON or CSV over plain HTTP GET requests9. Its /v1/forecast endpoint supplies up to 16 days of hourly store-level weather forecasts, while its Historical Forecast archive and Single Runs API provide archived model runs by initialization time so your forecasting pipeline avoids look-ahead bias during historical backtests9.
+3. Model Dynamic Shelf Life via Quality Decay Kinetics: Static expiry_date - current_date rules cannot capture accelerated spoilage during cold-chain disruptions or store temperature spikes1. Following food stability modeling practices—such as first-order quality decay kinetics, Arrhenius equations, and    temperature-quotient models16—the Freshness Agent should update each batch's effective remaining shelf life whenever simulated storage temperature deviates from category norms, triggering early rescue bids 48–72 hours before spoilage2.
+Mapping Inputs to the Six POC Deliverables
+Built on an open-source stack of Python, FastAPI, PostgreSQL, LightGBM, Google OR-Tools, and React—which ZERGRO estimates at ₹5,000–₹10,000 for prototype hosting and APIs over a 4-week development cycle1—your inputs map cleanly onto each required POC deliverable.
+
+
+Abstract Deliverable
+	Implementation Design Using Above Inputs
+	Primary Evaluation Metrics
+	1. Prepared dataset and ingestion workflow
+	Extract a 3–5 store, ~50-SKU perishable subset from FreshRetailNet-50K (or Favorita) into PostgreSQL; schedule FastAPI connectors for Open-Meteo weather and synthetic receipt/waste streams1
+	Schema integrity, timestamp alignment, zero unlogged stockout intervals
+	2. Demand-forecasting and spoilage-risk models
+	Train LightGBM (or multi-periodicity) models with stockout imputation using hours_stock_status; pair with batch-age tracking and temperature-adjusted decay risk scoring1
+	NWRMSLE (1.25x perishable weight)26, Weighted Percentage Error (WPE), Decoupling Score15
+	3. Multi-agent engine with orchestration and rules
+	Implement 5 independent Python agents submitting action bids to an OR-Tools Shelf-Life Exchange solver enforcing truck, shelf-space, and markdown budget constraints1
+	Total net rescued value, solver latency (< 1.8 seconds/cycle target)1
+	4. Planner dashboard for review and action
+	Build a React HITL dashboard showing ranked SKU-store actions, timing, quantity/markdown %, confidence, expected lift, evidence, and mandatory override reason codes1
+	Override acceptance rate, reason-code completeness, planner review time
+	5. Simulated ERP, WMS, and POS interfaces with logs
+	Expose FastAPI mock retail endpoints recording daily POS sales, WMS receipt arrivals, ERP markdown updates, transfer dispatches, and immutable PostgreSQL decision logs1
+	Full audit traceability between recommendation, planner edit, and simulated inventory state
+	6. Evaluation report vs. simple forecasting and rules
+	Benchmark the multi-agent engine in a 30-day Rehearsal simulation against a Moving Average + Static FIFO + Final-Day Markdown baseline across demand, weather, and delay shocks1
+	Perishable waste % reduction, stockout % reduction, retained gross margin %1
+	Connecting stockout-aware demand imputation15, kinetic shelf-life tracking16, constrained multi-agent bidding1, and structured human override diagnostics2 ensures the POC directly solves the coordination gaps across forecasting, inventory visibility, and store execution outlined in your background statement1.
+Works cited
+   1. Food waste is a huge problem across the world, with 1.05 billion tonnes being wasted in 2022, out of which 131 million tonnes was wasted at the retail level (UNEP, 2024). In India, it is estimated (4).pdf
+   2.    3. Afresh Solutions Suite | Grocery AI from Store to DC, https://www.afresh.com/solutions
+   4. https://www.relexsolutions.com/solutions/fresh-inventory-software/
+   5. https://www.gocrisp.com/blog/retail-strategies-reduce-waste-data-ai
+   6. THULab/freshretailnet_50k_kush316 · Datasets at Hugging Face, https://huggingface.co/datasets/THULab/freshretailnet_50k_kush316
+   7. Corporación Favorita Grocery Sales Forecasting — Part 1 - Medium, https://medium.com/@abhirsk02/corporaci%C3%B3n-favorita-grocery-sales-forecasting-part-1-97e96fdc0eb3
+   8. M5 Walmart retail goods Forecasting.ipynb - GitHub, https://github.com/pankajmaurya100/M5-Forecasting-Walmart-Retail-Demand-Prediction/blob/main/M5%20Walmart%20retail%20goods%20Forecasting.ipynb
+   9. Open-Meteo.com: 🌤️ Free Open-Source Weather API, https://open-meteo.com/
+   10. A Fresh Perspective on Grocery Shrink, https://www.digimarc.com/blog/fresh-perspective-grocery-shrink
+   11. Solutions for Food Waste in Grocery Stores for Retailers - ReFED, https://refed.org/stakeholders/retailers/
+   12. Food Waste in Grocery Stores: Measure It, Cut It | marql, https://marql.one/blog/grocery-food-waste
+   13. AI-Powered POS and Inventory Management System for Small, https://discuss.huggingface.co/t/ai-powered-pos-and-inventory-management-system-for-small-businesses/176787
+   14. (PDF) FreshRetailNet-LT: A Stockout-Annotated Censored Demand, https://www.researchgate.net/publication/391991719_FreshRetailNet-50K_A_Stockout-Annotated_Censored_Demand_Dataset_for_Latent_Demand_Recovery_and_Forecasting_in_Fresh_Retail
+   15. FreshRetailNet-50K: A Stockout-Annotated Censored Demand, https://arxiv.org/pdf/2505.16319
+   16. What are the common models and application cases of food shelf, https://longchangextracts.com/food-shelf-life-prediction/
+   17. Afresh | AI Platform for Grocery Retail, https://www.afresh.com/
+   18. Afresh expands AI-powered tools for fresh | Grocery Dive, https://www.grocerydive.com/news/afresh-ai-solution-fresh-inventory-management-grocery/760795/
+   19. M5 Forecasting - Accuracy | Kaggle, https://www.kaggle.com/competitions/m5-forecasting-accuracy/data
+   20. Weather Forecast API - Open-Meteo.com, https://open-meteo.com/en/docs
+   21. Corporaci-n-Favorita-Grocery-Sales-Forecasting - GitHub, https://github.com/oberoiheman/Corporaci-n-Favorita-Grocery-Sales-Forecasting
+   22. Favorita Grocery Sales Forecasting - Kaggle, https://www.kaggle.com/code/sandraezzat/favorita-grocery-sales-forecasting/output
+   23. Dingdong-Inc/FreshRetailNet-50K · Datasets at Hugging Face, https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K
+   24. Quality Deterioration Kinetics and Arrhenius-Based Shelf-Life, https://www.mdpi.com/2304-8158/15/13/2260
+   25. Estimation of Shelf Life by Arrhenius Equation - YouTube, https://www.youtube.com/watch?v=jMk11-T_x08
+   26. Corporación Favorita Grocery Sales Forecasting - Kaggle, https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting
+   27. Grocery Sales Forecasting for Corporación Favorita, https://web.stanford.edu/class/archive/cs/cs221/cs221.1192/2018/restricted/posters/jzhao4/poster.pdf
