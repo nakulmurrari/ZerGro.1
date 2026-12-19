@@ -1,16 +1,19 @@
 
 import os
+import sqlite3
 
 import httpx
 import ollama
 import psycopg
 from psycopg.types.json import Jsonb
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 load_dotenv()
+
+from .auth import authenticate_user, create_session, initialize_auth_database, revoke_session
 
 MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:4b")
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
@@ -111,12 +114,22 @@ def workspace_context_prompt(data: AgentRunRequest) -> str:
 
 # Ollama Communication
 def ask_llm(prompt: str) -> str:
+    grounded_prompt = (
+        "DATA-GROUNDING RULES (mandatory):\n"
+        "Use only the values explicitly present in the supplied data or active user inputs. "
+        "Do not invent products, quantities, stores, dates, historical figures, weather values, "
+        "transport costs, demand, or prices. If a field is missing or unavailable, state 'Unavailable' "
+        "and do not replace it with demo or estimated values. Recommendations must be derived only "
+        "from the loaded inventory, orders, plans, and supplied state. Stores are S1 through S5. "
+        "The Demand Planner never creates store orders; it only replies to orders or sends transfer inquiries.\n\n"
+        f"{prompt}"
+    )
     response = client.chat(
         model=MODEL,
         messages=[
             {
                 "role": "user",
-                "content": prompt,
+                "content": grounded_prompt,
             }
         ],
     )
@@ -256,9 +269,73 @@ class AppState(BaseModel):
     state: dict[str, object]
 
 
+class LoginRequest(BaseModel):
+    role: str = Field(min_length=1, max_length=32)
+    access_code: str = Field(min_length=1, max_length=32)
+    identifier: str = Field(min_length=1, max_length=254)
+    password: str = Field(min_length=1, max_length=1024)
+
+
+@app.post("/api/auth/login")
+def login(payload: LoginRequest) -> dict[str, object]:
+    try:
+        account = authenticate_user(
+            payload.role,
+            payload.access_code,
+            payload.identifier,
+            payload.password,
+        )
+        if account is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid access code, ID, or password.",
+            )
+
+        role = "planner" if account["role"] == "demand_planner" else "supermarket"
+        store_id = account["store_id"]
+        session_token = create_session(account["user_id"])
+        return {
+            "access_token": session_token,
+            "token_type": "bearer",
+            "user": {
+                "id": account["user_id"],
+                "name": account["name"],
+                "email": account["identifier"],
+                "organization": "ZERGRO Planning Workspace"
+                if role == "planner"
+                else "ZERGRO Shop Network",
+                "role": role,
+                "location": "Chain-wide access" if store_id is None else f"Branch {store_id}",
+            },
+        }
+    except HTTPException:
+        raise
+    except (psycopg.Error, sqlite3.Error) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Authentication service is unavailable.",
+        ) from exc
+
+
+@app.post("/api/auth/logout")
+def logout(authorization: str | None = Header(default=None)) -> dict[str, str]:
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization[7:].strip()
+        if token:
+            try:
+                revoke_session(token)
+            except (psycopg.Error, sqlite3.Error) as exc:
+                raise HTTPException(
+                    status_code=503,
+                    detail="Authentication service is unavailable.",
+                ) from exc
+    return {"status": "signed_out"}
+
+
 # Startup Event
 @app.on_event("startup")
 def on_startup() -> None:
+    initialize_auth_database()
     if DATABASE_URL:
         initialize_database()
 

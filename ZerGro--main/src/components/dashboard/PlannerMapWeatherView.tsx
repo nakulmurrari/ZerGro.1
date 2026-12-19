@@ -9,6 +9,7 @@ import {
   Wind,
 } from 'lucide-react';
 import { PLANNER_WEATHER_REGIONS } from '../../data/seedData';
+import { loadPlannerWeatherForecast } from '../../data/weatherForecast';
 import {
   InventoryBatch,
   WeatherForecastDay,
@@ -16,37 +17,6 @@ import {
 
 interface PlannerMapWeatherViewProps {
   inventory: InventoryBatch[];
-}
-
-function decodeWmoCode(code: number, tempHigh: number, humidity: number): { condition: string; impact: string } {
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-    return {
-      condition: 'Rain Showers',
-      impact: `High humidity (${humidity}%) shortens bakery & leafy greens shelf life by 1–1.5 days.`,
-    };
-  }
-  if (tempHigh >= 32) {
-    return {
-      condition: code <= 1 ? 'Hot & Sunny' : 'Warm & Humid',
-      impact: `Peak ${tempHigh}°C heat accelerates produce ripening; move expiry forward by 1–2 days.`,
-    };
-  }
-  if (code === 0 || code === 1) {
-    return {
-      condition: 'Clear & Sunny',
-      impact: `Dry ${tempHigh}°C warmth boosts cold drink velocity; chill leafy greens below 4°C.`,
-    };
-  }
-  if (code === 2 || code === 3) {
-    return {
-      condition: 'Partly Cloudy',
-      impact: `Moderate ${tempHigh}°C / ${humidity}% RH preserves standard cold-chain expiry windows.`,
-    };
-  }
-  return {
-    condition: 'Humid & Overcast',
-    impact: `Monitor ${humidity}% moisture on fresh bakery and uncovered produce crates.`,
-  };
 }
 
 function WeatherIcon({ condition }: { condition: string }) {
@@ -193,61 +163,17 @@ export const PlannerMapWeatherView: React.FC<PlannerMapWeatherViewProps> = ({
   const [intakeDate, setIntakeDate] = useState<string>(new Date().toISOString().slice(0, 10));
   const [storageMode, setStorageMode] = useState<'chilled' | 'ambient'>('chilled');
 
-  // Fetch the selected shop-network region's 5-day forecast from Open-Meteo.
+  // Use the shared live forecast for both planner guidance and the 3D twin.
   useEffect(() => {
-    const region =
-      PLANNER_WEATHER_REGIONS.find((r) => r.id === regionId) ?? PLANNER_WEATHER_REGIONS[0];
-    setForecast(region.fallback);
-    setWeatherSource('regional');
-
     let cancelled = false;
-    const fetchLiveWeather = async () => {
-      setLoadingWeather(true);
-      try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${region.lat}&longitude=${region.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=relative_humidity_2m&timezone=Asia%2FKolkata&forecast_days=5`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Weather unavailable');
-        const data = await res.json();
-        if (cancelled || !data?.daily?.time) return;
-
-        const days: WeatherForecastDay[] = data.daily.time.map((isoDate: string, idx: number) => {
-          const dt = new Date(`${isoDate}T12:00:00`);
-          const tempHigh = Math.round(Number(data.daily.temperature_2m_max?.[idx] ?? 31));
-          const humidity = Math.round(
-            Number(data.hourly?.relative_humidity_2m?.[idx * 24 + 12] ?? 74)
-          );
-          const decoded = decodeWmoCode(
-            Number(data.daily.weather_code?.[idx] ?? 2),
-            tempHigh,
-            humidity
-          );
-          return {
-            day: dt.toLocaleDateString('en-IN', { weekday: 'short' }),
-            date: dt.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
-            condition: decoded.condition,
-            tempHighC: tempHigh,
-            tempLowC: Math.round(Number(data.daily.temperature_2m_min?.[idx] ?? 21)),
-            precipChance: Math.round(
-              Number(data.daily.precipitation_probability_max?.[idx] ?? 30)
-            ),
-            humidityPct: humidity,
-            windKmh: Math.round(Number(data.daily.wind_speed_10m_max?.[idx] ?? 11)),
-            supplyImpact: decoded.impact,
-          };
-        });
-        setForecast(days);
-        setWeatherSource('live');
-      } catch {
-        if (!cancelled) {
-          setForecast(region.fallback);
-          setWeatherSource('regional');
-        }
-      } finally {
-        if (!cancelled) setLoadingWeather(false);
-      }
-    };
-
-    fetchLiveWeather();
+    setLoadingWeather(true);
+    void loadPlannerWeatherForecast(regionId).then((snapshot) => {
+      if (cancelled) return;
+      setForecast(snapshot.forecast);
+      setWeatherSource(snapshot.source);
+    }).finally(() => {
+      if (!cancelled) setLoadingWeather(false);
+    });
     return () => {
       cancelled = true;
     };

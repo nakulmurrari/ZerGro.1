@@ -10,7 +10,9 @@ export type DashboardTab =
   | 'orders'
   | 'planner'
   | 'network'
-  | 'reports';
+  | 'reports'
+  | 'agents'
+  | '3d-twin';
 
 export interface AuthUser {
   id: string;
@@ -61,7 +63,48 @@ export interface InventoryBatch {
   costComparison: ProductCostBenchmark[];
 }
 
-export type OrderStatus = 'Pending' | 'Approved' | 'In Transit' | 'Delivered';
+export type OrderStatus =
+  | 'Pending'
+  | 'Reviewed'
+  | 'Modified'
+  | 'Approved'
+  | 'Dispatched'
+  | 'In Transit'
+  | 'Delivered';
+
+export interface OrderItem {
+  sku: string;
+  name: string;
+  quantity: number;
+  unit: string;
+}
+
+export interface OrderModification {
+  timestamp: string;
+  actor: string;
+  items: OrderItem[];
+  note: string;
+}
+
+export interface PlannerReply {
+  timestamp: string;
+  action: 'Approved' | 'Adjusted' | 'Rejected';
+  note: string;
+  adjustedItems?: OrderItem[];
+}
+
+export interface SurplusOffer {
+  id: string;
+  sourceStore: string;
+  targetStore: string;
+  sku: string;
+  productName: string;
+  quantity: number;
+  unit: string;
+  status: 'Pending' | 'Accepted' | 'Declined';
+  createdAt: string;
+  respondedAt?: string;
+}
 
 export interface PurchaseOrder {
   id: string;
@@ -74,6 +117,10 @@ export interface PurchaseOrder {
   status: OrderStatus;
   deliveryDate: string;
   createdAt: string;
+  storeId?: string;
+  items?: OrderItem[];
+  modifications?: OrderModification[];
+  plannerReply?: PlannerReply;
 }
 
 export type PlanStatus = 'Draft' | 'Scheduled' | 'PO Issued';
@@ -106,6 +153,7 @@ export interface NetworkNode {
 }
 
 export interface WeatherForecastDay {
+  isoDate?: string;
   day: string;
   date: string;
   condition: string;

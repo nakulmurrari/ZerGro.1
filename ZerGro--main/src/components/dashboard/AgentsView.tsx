@@ -1,5 +1,4 @@
-import React, { useRef, useState } from 'react';
-import { Bot, LoaderCircle, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { InventoryBatch } from '../../types/zergro';
 
@@ -7,11 +6,10 @@ import {
   EngineAction,
   EngineAnalysis,
   EngineRecord,
-  runEngineAnalysis,
 } from '../../data/agentsApi';
+import { runAgents } from '../../data/agentsApi';
 
 import { engineApi } from '../../data/backendApi';
-import { ApprovalControls } from './ApprovalControls';
 import { ApprovalOverview } from './ApprovalOverview';
 
 interface AgentsViewProps {
@@ -54,6 +52,19 @@ function sum(
       typeof value === 'number' ? value : 0
     );
   }, 0);
+}
+
+function unitProfitLoss(sellingPrice: unknown, costPrice: unknown): number | undefined {
+  if (
+    typeof sellingPrice !== 'number' ||
+    !Number.isFinite(sellingPrice) ||
+    typeof costPrice !== 'number' ||
+    !Number.isFinite(costPrice)
+  ) {
+    return undefined;
+  }
+
+  return Math.round((sellingPrice - costPrice) * 100) / 100;
 }
 
 function Metric({
@@ -146,6 +157,8 @@ function AgentCard({
 }
 
 export const AgentsView: React.FC<AgentsViewProps> = ({
+  inventory,
+  workspaceContext,
   sectionLabel,
   planner,
   canManage,
@@ -173,28 +186,212 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
 
   const explanationEpoch = useRef(0);
   const [approvalRefreshKey, setApprovalRefreshKey] = useState(0);
+  const [llmDecision, setLlmDecision] = useState<string | null>(null);
 
-  const handleAnalysis = async () => {
-    explanationEpoch.current += 1;
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    setExplanations({});
-    setExplanationErrors({});
+  useEffect(() => {
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      explanationEpoch.current += 1;
+      setLoading(true);
+      setError(null);
+      setExplanations({});
+      setExplanationErrors({});
 
-    try {
-      const analysis = await runEngineAnalysis();
-      setResult(analysis);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Unable to run Intelligence Engine.'
+      const forecasts = inventory.map((batch) => ({
+        store_id: batch.branch,
+        sku_id: batch.sku,
+        product_name: batch.name,
+        predicted_demand: null,
+        historical_average: null,
+        model_mae: null,
+        model_wape: null,
+      }));
+      const freshness = inventory.map((batch) => ({
+        store_id: batch.branch,
+        sku_id: batch.sku,
+        product_name: batch.name,
+        total_inventory: batch.quantity,
+        average_freshness: null,
+        near_expiry_quantity: batch.expiryDays <= 2 ? batch.quantity : 0,
+        overall_risk: batch.expiryDays <= 2 ? 'Urgent' : batch.quantity <= batch.minThreshold ? 'Low stock' : 'No loaded expiry risk',
+        assessment_method: 'Active inventory expiryDays field',
+        requires_inspection: batch.expiryDays <= 2,
+      }));
+      const risks = inventory.map((batch) => ({
+        store_id: batch.branch,
+        sku_id: batch.sku,
+        product_name: batch.name,
+        expected_stockout: Math.max(0, batch.minThreshold - batch.quantity),
+        expected_waste: batch.expiryDays <= 2 ? batch.quantity : 0,
+        excess_inventory: Math.max(0, batch.quantity - batch.minThreshold),
+        inventory_coverage_days: batch.expiryDays,
+        risk_types: batch.expiryDays <= 2 ? 'Near expiry' : batch.quantity <= batch.minThreshold ? 'Below minimum threshold' : 'None indicated',
+      }));
+      const replenishment = inventory
+        .filter((batch) => batch.quantity < batch.minThreshold)
+        .map((batch) => ({
+          store_id: batch.branch,
+          sku_id: batch.sku,
+          product_name: batch.name,
+          recommended_quantity: batch.minThreshold - batch.quantity,
+          recommended_action: 'Restock to loaded minimum threshold',
+          estimated_purchase_cost: (batch.minThreshold - batch.quantity) * batch.unitCost,
+        }));
+      const markdown = inventory
+        .filter((batch) => batch.expiryDays <= 2)
+        .map((batch) => ({
+          store_id: batch.branch,
+          sku_id: batch.sku,
+          product_name: batch.name,
+          recommended_discount: batch.expiryDays <= 1 ? 50 : 30,
+          original_selling_price: batch.unitCost,
+          cost_price: batch.unitCost,
+          new_selling_price: batch.unitCost * (1 - (batch.expiryDays <= 1 ? 0.5 : 0.3)),
+          recommended_action: 'Clear short-dated loaded inventory',
+        }));
+      const transfers = inventory
+        .filter((batch) => batch.quantity > batch.minThreshold)
+        .flatMap((source) => inventory
+          .filter((destination) =>
+            destination.branch !== source.branch &&
+            destination.sku === source.sku &&
+            destination.quantity < destination.minThreshold
+          )
+          .map((destination) => ({
+            source_store: source.branch,
+            destination_store: destination.branch,
+            sku_id: source.sku,
+            product_name: source.name,
+            recommended_quantity: Math.min(
+              source.quantity - source.minThreshold,
+              destination.minThreshold - destination.quantity,
+            ),
+            expected_waste_reduction: null,
+            expected_stockout_reduction: null,
+            expected_profit_change: null,
+          })));
+
+      const selectedActions: EngineAction[] = [
+        ...replenishment.map((row, index) => ({
+          action_id: `live-replenishment-${row.store_id}-${row.sku_id}-${index}`,
+          action_type: 'Replenishment',
+          product_name: row.product_name,
+          sku_id: row.sku_id,
+          store_id: row.store_id,
+          quantity: row.recommended_quantity,
+          expected_profit_change: 0,
+          expected_waste_reduction: 0,
+          expected_stockout_reduction: row.recommended_quantity,
+          approval_status: 'Dataset derived',
+          execution_status: 'Not executed',
+          requires_inspection: false,
+          reason: row.recommended_action,
+        })),
+        ...markdown.map((row, index) => ({
+          action_id: `live-markdown-${row.store_id}-${row.sku_id}-${index}`,
+          action_type: 'Markdown',
+          product_name: row.product_name,
+          sku_id: row.sku_id,
+          store_id: row.store_id,
+          discount: row.recommended_discount,
+          expected_profit_change: 0,
+          expected_waste_reduction: 0,
+          expected_stockout_reduction: 0,
+          approval_status: 'Dataset derived',
+          execution_status: 'Not executed',
+          requires_inspection: true,
+          reason: row.recommended_action,
+        })),
+        ...transfers.map((row, index) => ({
+          action_id: `live-transfer-${row.source_store}-${row.destination_store}-${row.sku_id}-${index}`,
+          action_type: 'Transfer',
+          product_name: row.product_name,
+          sku_id: row.sku_id,
+          source_store: row.source_store,
+          destination_store: row.destination_store,
+          quantity: row.recommended_quantity,
+          expected_profit_change: 0,
+          expected_waste_reduction: 0,
+          expected_stockout_reduction: row.recommended_quantity,
+          approval_status: 'Dataset derived',
+          execution_status: 'Not executed',
+          requires_inspection: false,
+          reason: 'Source quantity is above its loaded threshold and destination is below its loaded threshold.',
+        })),
+      ];
+
+      setResult({
+        forecasts,
+        freshness,
+        risks,
+        replenishment,
+        markdown,
+        transfers,
+        plan: {
+          date: new Date().toISOString().slice(0, 10),
+          evaluation_days: 1,
+          optimization_method: 'Live state evaluation using loaded inventory fields',
+          evaluated_scenarios: inventory.length,
+          selected_action_count: selectedActions.length,
+          selected_actions: selectedActions,
+          inspection_alert_count: freshness.filter((row) => row.requires_inspection).length,
+          inspection_quantity: freshness.reduce((total, row) => total + (row.requires_inspection ? Number(row.near_expiry_quantity) : 0), 0),
+          total_expected_impact: {},
+          baseline_metrics: {},
+          optimized_metrics: {},
+          requires_approval: false,
+        },
+        cached: false,
+      });
+
+      const primary = inventory[0];
+      const sourceSurplus = inventory.find((batch) => batch.quantity > batch.minThreshold);
+      const destinationShortage = inventory.find((batch) =>
+        sourceSurplus &&
+        batch.sku === sourceSurplus.sku &&
+        batch.branch !== sourceSurplus.branch &&
+        batch.quantity < batch.minThreshold
       );
-    } finally {
-      setLoading(false);
-    }
-  };
+
+      try {
+        const llm = await runAgents({
+          workspace_context: workspaceContext,
+          sales_data: 'Unavailable: no historical sales record is loaded for this active dashboard state.',
+          holiday: 'Unavailable: no active holiday/event dataset is loaded.',
+          weather: 'Unavailable: no weather value is included in the loaded inventory dataset.',
+          price: primary ? `Loaded unit cost: ${primary.unitCost} per ${primary.unit}` : 'Unavailable: no loaded product price.',
+          product: primary ? `${primary.name} (${primary.sku})` : 'Unavailable: no loaded product.',
+          printed_expiry: 'Unavailable: printed expiry dates are not loaded.',
+          fridge_temp_c: 0,
+          storage_hours: 0,
+          batch_age_hours: 0,
+          inventory_data: JSON.stringify(inventory),
+          product_days_left: primary?.expiryDays ?? 0,
+          demand: 'Unavailable: no historical demand record is loaded for this active dashboard state.',
+          sale_price_per_unit: primary?.unitCost ?? 0,
+          from_store: sourceSurplus?.branch ?? 'Unavailable',
+          to_store: destinationShortage?.branch ?? 'Unavailable',
+          distance_km: 0,
+          destination_demand: destinationShortage ? `Minimum threshold ${destinationShortage.minThreshold}; current quantity ${destinationShortage.quantity}.` : 'Unavailable: no loaded destination shortage.',
+          transfer_qty: sourceSurplus && destinationShortage
+            ? Math.min(sourceSurplus.quantity - sourceSurplus.minThreshold, destinationShortage.minThreshold - destinationShortage.quantity)
+            : 1,
+          transport_cost: 0,
+          benefit_per_unit: 0,
+        });
+        if (active) setLlmDecision(llm.final_decision);
+      } catch (llmError) {
+        if (active) setLlmDecision(`LLM unavailable: ${llmError instanceof Error ? llmError.message : 'Unable to contact Ollama.'}`);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }, 250);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [inventory, workspaceContext]);
 
   const handleExplain = async (actionId: string) => {
     const epoch = explanationEpoch.current;
@@ -296,85 +493,7 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
     ) ?? [];
 
   return (
-    <section className="mt-8 rounded-xl border border-[#D4DCD7] bg-[#F3F5F4]">
-
-      <details className="group">
-
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
-
-          <div className="flex items-center gap-3">
-            <Bot className="w-5 h-5 text-[#14532D]" />
-
-            <div>
-              <h2 className="font-semibold text-[#111815]">
-                AI decision support
-              </h2>
-
-              <p className="text-xs text-[#525E58] mt-0.5">
-                Intelligence Engine recommendations for {sectionLabel}.
-              </p>
-            </div>
-          </div>
-
-          <span className="text-xs font-semibold text-[#14532D] group-open:hidden">
-            Open
-          </span>
-
-          <span className="hidden text-xs font-semibold text-[#14532D] group-open:inline">
-            Close
-          </span>
-
-        </summary>
-
-        <div className="space-y-6 border-t border-[#D4DCD7] bg-white p-4 sm:p-5">
-
-          <div>
-            <div className="flex items-center gap-2">
-              <Bot className="w-6 h-6 text-[#14532D]" />
-
-              <h3 className="font-display text-xl font-bold text-[#111815]">
-                ZERGRO AI decision support
-              </h3>
-            </div>
-
-            <p className="mt-1 text-sm text-[#525E58]">
-              Six specialist agents analyze demand, freshness,
-              inventory risk, replenishment, markdown and transfers.
-              The Boss Agent optimizes their recommendations.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-[#E4E8E5] bg-[#F3F5F4] p-4">
-
-            <p className="text-sm font-semibold text-[#14532D]">
-              Simulation mode
-            </p>
-
-            <p className="mt-1 text-xs leading-relaxed text-[#525E58]">
-              Analysis uses the Intelligence Engine's historical
-              dataset and simulated store inventory, not the
-              existing dashboard's manually entered stock or
-              weather selector. No inventory actions are executed
-              by running this analysis.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleAnalysis}
-            disabled={loading || explaining !== null}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#14532D] hover:bg-[#15803D] disabled:opacity-60 text-white text-sm font-semibold cursor-pointer disabled:cursor-not-allowed"
-          >
-            {loading ? (
-              <LoaderCircle className="w-4 h-4 animate-spin" />
-            ) : (
-              <Sparkles className="w-4 h-4" />
-            )}
-
-            {loading
-              ? 'Running Intelligence Engine...'
-              : 'Run AI analysis'}
-          </button>
+    <section className="space-y-6">
 
           {error && (
             <p
@@ -446,17 +565,16 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
                   {result.plan.optimization_method}
                 </p>
 
-                <p className="mt-2 text-xs">
-                  {result.cached
-                    ? 'Existing registered plan retrieved.'
-                    : 'New optimization plan generated.'}
-                </p>
-
-                <p className="mt-2 text-sm font-semibold">
-                  Human approval required before execution.
-                </p>
+                {llmDecision && (
+                  <p className="mt-3 rounded-lg bg-white/10 p-3 text-sm leading-relaxed">
+                    <span className="font-semibold">Agent decision:</span>{' '}
+                    {llmDecision}
+                  </p>
+                )}
 
               </div>
+
+              <ApprovalOverview refreshKey={approvalRefreshKey} />
 
               <div className="rounded-xl border border-[#E4E8E5] p-4">
 
@@ -492,8 +610,6 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
                 </p>
 
               </div>
-
-              <ApprovalOverview refreshKey={approvalRefreshKey} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
@@ -592,12 +708,28 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
 
                 <AgentCard
                   title="Markdown Agent"
-                  records={filterRecords(result.markdown)}
+                  records={filterRecords(result.markdown).map((row) => ({
+                    ...row,
+                    normal_unit_profit_loss: unitProfitLoss(
+                      row.original_selling_price,
+                      row.cost_price,
+                    ),
+                    discounted_unit_profit_loss: unitProfitLoss(
+                      row.new_selling_price,
+                      row.cost_price,
+                    ),
+                  }))}
                   fields={[
+                    { key: 'original_selling_price', label: 'Normal selling price (₹/unit)' },
+                    { key: 'cost_price', label: 'Cost price (₹/unit)' },
                     { key: 'recommended_discount', label: 'Discount (%)' },
-                    { key: 'new_selling_price', label: 'New price (₹)' },
+                    { key: 'new_selling_price', label: 'Discounted selling price (₹/unit)' },
+                    { key: 'normal_unit_profit_loss', label: 'Unit profit/loss at normal price (₹)' },
+                    { key: 'discounted_unit_profit_loss', label: 'Unit profit/loss at discount price (₹)' },
+                    { key: 'baseline_net_contribution', label: 'Expected net profit/loss at normal price (₹)' },
+                    { key: 'expected_net_contribution', label: 'Expected net profit/loss at discount price (₹)' },
+                    { key: 'expected_profit_change', label: 'Expected profit/loss change vs normal price (₹)' },
                     { key: 'expected_waste_reduction', label: 'Waste reduction' },
-                    { key: 'expected_profit_change', label: 'Profit change (₹)' },
                     { key: 'recommended_action', label: 'Recommendation' },
                   ]}
                 />
@@ -704,26 +836,6 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
                       </p>
                     )}
 
-                    <button
-                      type="button"
-                      disabled={explaining !== null || loading}
-                      onClick={() =>
-                        handleExplain(action.action_id)
-                      }
-                      className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#14532D] px-3 py-2 text-xs font-semibold text-[#14532D] disabled:opacity-50"
-                    >
-                      {explaining === action.action_id
-                        ? 'Generating explanation...'
-                        : 'Explain with AI'}
-                    </button>
-
-                    <ApprovalControls
-                      action={action}
-                      planner={planner}
-                      canManage={canManage && explaining === null && !loading}
-                      onUpdated={refreshActions}
-                    />
-
                     {explanationErrors[action.action_id] && (
                       <p className="mt-2 text-xs text-red-700">
                         {explanationErrors[action.action_id]}
@@ -753,18 +865,8 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
 
               </section>
 
-              <p className="text-xs text-[#525E58]">
-                All predictions and expected impacts are simulation
-                estimates. Freshness assessment is not food-safety
-                certification. Verify product condition before action.
-              </p>
-
             </section>
           )}
-
-        </div>
-
-      </details>
 
     </section>
   );

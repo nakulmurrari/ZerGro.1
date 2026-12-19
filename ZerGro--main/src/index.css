@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../freshtwin-3d-retail-twin/src";
 
 @theme {
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -24,6 +25,11 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+.fresh-twin-viewport .font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

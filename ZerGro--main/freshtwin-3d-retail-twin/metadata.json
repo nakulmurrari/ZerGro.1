@@ -1,0 +1,8 @@
+{
+  "name": "FreshTwin 3D Retail Twin",
+  "description": "User-friendly 3D supermarket inventory, freshness, and replenishment digital twin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

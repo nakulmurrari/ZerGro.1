@@ -5,6 +5,7 @@ export interface PersistedAppState {
   orders: object[];
   plans: object[];
   network: object[];
+  surplusOffers: object[];
 }
 
 export async function loadAppState(): Promise<PersistedAppState | null> {

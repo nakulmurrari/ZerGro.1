@@ -410,68 +410,7 @@ export const INITIAL_INVENTORY: InventoryBatch[] = [
   },
 ];
 
-export const INITIAL_ORDERS: PurchaseOrder[] = [
-  {
-    id: 'PO-2026-8841',
-    supplier: 'Nilgiri Organic Growers',
-    destination: 'S1',
-    requestedByRole: 'supermarket',
-    itemsSummary: 'Organic Hass Avocados, Heirloom Country Tomatoes',
-    totalCases: 84,
-    totalAmount: 2985.0,
-    status: 'Pending',
-    deliveryDate: '2026-11-26',
-    createdAt: '2026-11-24',
-  },
-  {
-    id: 'PO-2026-8839',
-    supplier: 'Pollachi Green Farms',
-    destination: 'S2',
-    requestedByRole: 'planner',
-    itemsSummary: 'Hydroponic Baby Spinach, Fresh Coriander & Greens',
-    totalCases: 60,
-    totalAmount: 1320.0,
-    status: 'Approved',
-    deliveryDate: '2026-11-25',
-    createdAt: '2026-11-23',
-  },
-  {
-    id: 'PO-2026-8834',
-    supplier: 'Kongu Dairy Collective',
-    destination: 'S3',
-    requestedByRole: 'planner',
-    itemsSummary: 'Pasture-Raised Whole Milk, Thick Curd Tubs',
-    totalCases: 140,
-    totalAmount: 3892.0,
-    status: 'In Transit',
-    deliveryDate: '2026-11-25',
-    createdAt: '2026-11-22',
-  },
-  {
-    id: 'PO-2026-8828',
-    supplier: 'Pollachi Natural Beverages',
-    destination: 'S5',
-    requestedByRole: 'supermarket',
-    itemsSummary: 'Cold-Pressed Tender Coconut & Oat Packs',
-    totalCases: 55,
-    totalAmount: 1716.0,
-    status: 'Pending',
-    deliveryDate: '2026-11-27',
-    createdAt: '2026-11-24',
-  },
-  {
-    id: 'PO-2026-8819',
-    supplier: 'Kovai Artisan Bakehouse',
-    destination: 'S4',
-    requestedByRole: 'planner',
-    itemsSummary: 'Artisanal Country Sourdough, Multigrain Loaves',
-    totalCases: 72,
-    totalAmount: 1324.8,
-    status: 'Delivered',
-    deliveryDate: '2026-11-23',
-    createdAt: '2026-11-21',
-  },
-];
+export const INITIAL_ORDERS: PurchaseOrder[] = [];
 
 export const INITIAL_PLANS: DemandPlan[] = [
   {

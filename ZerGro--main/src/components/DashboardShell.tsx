@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import {
   BarChart2,
   BarChart3,
+  Box,
   Building2,
+  Bot,
   CalendarRange,
   ClipboardList,
   CloudSun,
@@ -21,6 +23,9 @@ import {
   InventoryBatch,
   NetworkNode,
   PurchaseOrder,
+  OrderItem,
+  PlannerReply,
+  SurplusOffer,
   UserRole,
 } from '../types/zergro';
 import { SimulationInventoryView } from './dashboard/SimulationInventoryView';
@@ -33,7 +38,7 @@ import { PlannerView } from './dashboard/PlannerView';
 import { ProductAnalyticsView } from './dashboard/ProductAnalyticsView';
 import { ReportsView } from './dashboard/ReportsView';
 import { SimulationDayControl } from './dashboard/SimulationDayControl';
-import { DigitalTwinView } from './dashboard/DigitalTwinView';
+import { FreshTwinView } from './dashboard/FreshTwinView';
 
 interface DashboardShellProps {
   user: AuthUser;
@@ -44,6 +49,12 @@ interface DashboardShellProps {
   orders: PurchaseOrder[];
   plans: DemandPlan[];
   network: NetworkNode[];
+  surplusOffers: SurplusOffer[];
+  onCreateStoreOrder: (storeId: string, items: OrderItem[], deliveryDate: string) => void;
+  onModifyOrder: (orderId: string, items: OrderItem[], note: string, actor: string) => void;
+  onPlannerReply: (orderId: string, reply: PlannerReply) => void;
+  onSendSurplusOffers: (sourceStore: string, sku: string, productName: string, quantity: number, unit: string) => void;
+  onRespondToSurplus: (offerId: string, response: 'Accept' | 'Decline') => void;
   onAddBatch: (
     batch: Omit<
       InventoryBatch,
@@ -75,14 +86,18 @@ const ROLE_NAV_ITEMS: Record<UserRole, NavEntry[]> = {
     { id: 'map-weather', label: 'Nearby Map & Weather', icon: CloudSun },
     { id: 'planner', label: 'Demand Planner', icon: CalendarRange },
     { id: 'analytics', label: 'Product Graphs', icon: BarChart2 },
+    { id: '3d-twin', label: '3D Retail Twin', icon: Box },
     { id: 'orders', label: 'Purchase Orders', icon: ClipboardList },
+    { id: 'agents', label: 'Product Info', icon: Bot },
   ],
   supermarket: [
     { id: 'overview', label: 'Chain Overview', icon: LayoutDashboard },
     { id: 'inventory', label: 'Inventory & Clearance', icon: Package },
     { id: 'orders', label: 'Store Receiving & POs', icon: ClipboardList },
     { id: 'network', label: 'Branch Network', icon: Building2 },
+    { id: '3d-twin', label: '3D Retail Twin', icon: Box },
     { id: 'reports', label: 'Waste Reports & CSV', icon: BarChart3 },
+    { id: 'agents', label: 'Product Info', icon: Bot },
   ],
 };
 
@@ -93,6 +108,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   onSignOut,
   inventory,
   orders,
+  surplusOffers,
   plans,
   network,
   onApplyMarkdown,
@@ -101,6 +117,11 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   onConvertPlanToOrder,
   onAddPlan,
   onLogTempAudit,
+  onCreateStoreOrder,
+  onModifyOrder,
+  onPlannerReply,
+  onSendSurplusOffers,
+  onRespondToSurplus,
   toastMessage,
   onShowToast,
 }) => {
@@ -113,6 +134,8 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   const aiContext = [
     `Active dashboard section: ${currentTabLabel}.`,
     `User role: ${ROLE_META[user.role].label}; organization: ${user.organization}.`,
+    `Live store orders: ${orders.map((order) => `${order.id} at ${order.storeId ?? order.destination}; status ${order.status}; items ${order.items?.map((item) => `${item.name} (${item.quantity} ${item.unit})`).join(', ') ?? 'items unavailable'}`).join('; ') || 'No loaded store orders.'}`,
+    `Live surplus offers: ${surplusOffers.map((offer) => `${offer.sourceStore} to ${offer.targetStore}: ${offer.productName} (${offer.quantity} ${offer.unit}); status ${offer.status}`).join('; ') || 'No loaded surplus offers.'}`,
     activeTab === 'overview'
       ? `Overview: ${inventory.length} tracked inventory batches, ${orders.filter((order) => order.status !== 'Delivered').length} open orders, ${plans.length} active demand plans.`
       : '',
@@ -144,6 +167,14 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
   const handlePrimaryHeaderAction = () => {
     onSelectTab('orders');
   };
+
+  if (activeTab === '3d-twin') {
+    return (
+      <FreshTwinView
+        onExit={() => onSelectTab(user.role === 'planner' ? 'map-weather' : 'overview')}
+      />
+    );
+  }
 
   const sidebarContent = (
     <div className="h-full flex flex-col justify-between bg-white border-r border-[#E4E8E5]">
@@ -322,7 +353,18 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
 
           {/* Shared Purchase Orders Workflow */}
           {activeTab === 'orders' && (
-            <OrdersView currentRole={user.role} />
+                    <OrdersView
+                      currentRole={user.role}
+                      currentStoreId={user.location.match(/S[1-5]/)?.[0]}
+                      inventory={inventory}
+                      orders={orders}
+                      surplusOffers={surplusOffers}
+                      onCreateStoreOrder={onCreateStoreOrder}
+                      onModifyOrder={onModifyOrder}
+                      onPlannerReply={onPlannerReply}
+                      onSendSurplusOffers={onSendSurplusOffers}
+                      onRespondToSurplus={onRespondToSurplus}
+                    />
           )}
 
           {/* Supermarket-ONLY Branch Network & Cold-Chain Audits */}
@@ -340,22 +382,16 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
             />
           )}
 
-          {/* Digital Twin Performance */}
-          {((user.role === 'planner' && activeTab === 'analytics') ||
-            (user.role === 'supermarket' && activeTab === 'reports')) && (
-            <DigitalTwinView />
+          {activeTab === 'agents' && (
+            <AgentsView
+              key="agents"
+              inventory={inventory}
+              workspaceContext={aiContext}
+              sectionLabel={currentTabLabel}
+              planner={user.email}
+              canManage={user.role === 'planner'}
+            />
           )}
-
-          <div id="engine-order-review">
-          <AgentsView
-             key={activeTab}
-             inventory={inventory}
-             workspaceContext={aiContext}
-             sectionLabel={currentTabLabel}
-             planner={user.email}
-             canManage={user.role === 'planner'}
-          />
-          </div>
           </div>
         </main>
       </div>

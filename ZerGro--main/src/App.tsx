@@ -25,10 +25,15 @@ import {
   InventoryStatus,
   NetworkNode,
   OrderStatus,
+  OrderItem,
+  OrderModification,
+  PlannerReply,
   PurchaseOrder,
+  SurplusOffer,
   UserRole,
 } from './types/zergro';
 import { loadAppState, saveAppState } from './data/stateApi';
+import { endDatabaseSession } from './data/authApi';
 
 const STORAGE_KEY = 'zergro_state_v4';
 
@@ -37,12 +42,25 @@ interface PersistedState {
   orders: PurchaseOrder[];
   plans: DemandPlan[];
   network: NetworkNode[];
+  surplusOffers: SurplusOffer[];
 }
 
 function deriveBatchStatus(quantity: number, minThreshold: number, expiryDays: number): InventoryStatus {
   if (expiryDays <= 2) return 'Expiring Soon';
   if (quantity <= minThreshold) return 'Low Stock';
   return 'Optimal';
+}
+
+const LEGACY_SEED_ORDER_IDS = new Set([
+  'PO-2026-8841',
+  'PO-2026-8839',
+  'PO-2026-8834',
+  'PO-2026-8828',
+  'PO-2026-8819',
+]);
+
+function removeLegacySeedOrders(orders: PurchaseOrder[]): PurchaseOrder[] {
+  return orders.filter((order) => !LEGACY_SEED_ORDER_IDS.has(order.id));
 }
 
 function dateAfterDays(days: number): string {
@@ -132,6 +150,7 @@ function loadPersistedState(): PersistedState {
         orders: INITIAL_ORDERS,
         plans: INITIAL_PLANS,
         network: INITIAL_NETWORK,
+        surplusOffers: [],
       };
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
@@ -147,9 +166,14 @@ function loadPersistedState(): PersistedState {
 
     return {
       inventory: hydratedInventory,
-      orders: Array.isArray(parsed.orders) ? parsed.orders : INITIAL_ORDERS,
+      orders: Array.isArray(parsed.orders)
+        ? removeLegacySeedOrders(parsed.orders)
+        : INITIAL_ORDERS,
       plans: Array.isArray(parsed.plans) ? normalizePlans(parsed.plans) : INITIAL_PLANS,
       network: Array.isArray(parsed.network) ? parsed.network : INITIAL_NETWORK,
+      surplusOffers: Array.isArray((parsed as PersistedState).surplusOffers)
+        ? (parsed as PersistedState).surplusOffers
+        : [],
     };
   } catch {
     return {
@@ -157,6 +181,7 @@ function loadPersistedState(): PersistedState {
       orders: INITIAL_ORDERS,
       plans: INITIAL_PLANS,
       network: INITIAL_NETWORK,
+      surplusOffers: [],
     };
   }
 }
@@ -173,6 +198,7 @@ export default function App() {
   const [orders, setOrders] = useState<PurchaseOrder[]>(initial.orders);
   const [plans, setPlans] = useState<DemandPlan[]>(initial.plans);
   const [network, setNetwork] = useState<NetworkNode[]>(initial.network);
+  const [surplusOffers, setSurplusOffers] = useState<SurplusOffer[]>(initial.surplusOffers);
   const [databaseLoaded, setDatabaseLoaded] = useState(false);
 
   useEffect(() => {
@@ -187,13 +213,16 @@ export default function App() {
           );
         }
         if (Array.isArray(stored.orders)) {
-          setOrders(stored.orders as PurchaseOrder[]);
+          setOrders(removeLegacySeedOrders(stored.orders as PurchaseOrder[]));
         }
         if (Array.isArray(stored.plans)) {
           setPlans(normalizePlans(stored.plans as DemandPlan[]));
         }
         if (Array.isArray(stored.network)) {
           setNetwork(stored.network as NetworkNode[]);
+        }
+        if (Array.isArray(stored.surplusOffers)) {
+          setSurplusOffers(stored.surplusOffers as SurplusOffer[]);
         }
       })
       .catch(() => {
@@ -212,19 +241,19 @@ export default function App() {
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ inventory, orders, plans, network })
+        JSON.stringify({ inventory, orders, plans, network, surplusOffers })
       );
     } catch {
       // Ignore storage quota issues in restricted browsers
     }
-  }, [inventory, orders, plans, network]);
+  }, [inventory, orders, plans, network, surplusOffers]);
 
   useEffect(() => {
     if (!databaseLoaded) return;
-    void saveAppState({ inventory, orders, plans, network }).catch(() => {
+    void saveAppState({ inventory, orders, plans, network, surplusOffers }).catch(() => {
       // Local browser persistence remains available if PostgreSQL is offline.
     });
-  }, [databaseLoaded, inventory, orders, plans, network]);
+  }, [databaseLoaded, inventory, orders, plans, network, surplusOffers]);
 
   const showToast = (message: string) => {
     setToast(message);
@@ -248,6 +277,9 @@ export default function App() {
   };
 
   const handleSignOut = () => {
+    void endDatabaseSession().catch(() => {
+      showToast('Signed out locally; the server session could not be revoked.');
+    });
     setUser(null);
     setRoute('landing');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -318,10 +350,154 @@ export default function App() {
     showToast(`Created ${newOrder.id} for ${newOrder.destination}`);
   };
 
+  const handleCreateStoreOrder = (storeId: string, items: OrderItem[], deliveryDate: string) => {
+    if (!items.length) return;
+    const nextNum = 8842 + orders.length;
+    const totalCases = items.reduce((sum, item) => sum + item.quantity, 0);
+    const totalAmount = items.reduce((sum, item) => {
+      const batch = inventory.find((entry) => entry.sku === item.sku);
+      return sum + item.quantity * (batch?.unitCost ?? 0);
+    }, 0);
+    const newOrder: PurchaseOrder = {
+      id: `PO-2026-${nextNum}`,
+      supplier: 'Dataset replenishment',
+      destination: storeId,
+      storeId,
+      requestedByRole: 'supermarket',
+      itemsSummary: items.map((item) => item.name).join(', '),
+      items,
+      totalCases,
+      totalAmount: Number(totalAmount.toFixed(2)),
+      status: 'Pending',
+      deliveryDate,
+      createdAt: new Date().toISOString().slice(0, 10),
+      modifications: [],
+    };
+    setOrders((prev) => [newOrder, ...prev]);
+    showToast(`Created ${newOrder.id} for ${storeId}`);
+  };
+
+  const handleModifyOrder = (
+    orderId: string,
+    items: OrderItem[],
+    note: string,
+    actor: string
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order;
+        const modification: OrderModification = {
+          timestamp: new Date().toISOString(),
+          actor,
+          items,
+          note,
+        };
+        return {
+          ...order,
+          items,
+          itemsSummary: items.map((item) => item.name).join(', '),
+          totalCases: items.reduce((sum, item) => sum + item.quantity, 0),
+          status: 'Modified',
+          modifications: [...(order.modifications ?? []), modification],
+        };
+      })
+    );
+    showToast(`${orderId} modified`);
+  };
+
+  const handlePlannerReply = (
+    orderId: string,
+    reply: PlannerReply
+  ) => {
+    setOrders((prev) =>
+      prev.map((order) => {
+        if (order.id !== orderId) return order;
+        const status: OrderStatus =
+          reply.action === 'Approved'
+            ? 'Approved'
+            : reply.action === 'Adjusted'
+              ? 'Reviewed'
+              : 'Reviewed';
+        return { ...order, plannerReply: reply, status };
+      })
+    );
+    showToast(`${orderId} updated`);
+  };
+
+  const handleSendSurplusOffers = (
+    sourceStore: string,
+    sku: string,
+    productName: string,
+    quantity: number,
+    unit: string
+  ) => {
+    const targetStores = ['S1', 'S2', 'S3', 'S4', 'S5'].filter((store) => store !== sourceStore);
+    const offers = targetStores.map((targetStore) => ({
+      id: `SO-${Date.now()}-${sourceStore}-${targetStore}-${sku}`,
+      sourceStore,
+      targetStore,
+      sku,
+      productName,
+      quantity,
+      unit,
+      status: 'Pending' as const,
+      createdAt: new Date().toISOString(),
+    }));
+    setSurplusOffers((prev) => [...offers, ...prev]);
+    showToast(`Sent surplus inquiries for ${productName}`);
+  };
+
+  const handleRespondToSurplus = (
+    offerId: string,
+    response: 'Accept' | 'Decline'
+  ) => {
+    const offer = surplusOffers.find((entry) => entry.id === offerId);
+    if (!offer) return;
+    if (response === 'Accept') {
+      setInventory((prev) => prev.map((batch) => {
+        if (batch.branch === offer.sourceStore && batch.sku === offer.sku) {
+          return {
+            ...batch,
+            quantity: Math.max(0, batch.quantity - offer.quantity),
+            status: deriveBatchStatus(
+              Math.max(0, batch.quantity - offer.quantity),
+              batch.minThreshold,
+              batch.expiryDays
+            ),
+          };
+        }
+        if (batch.branch === offer.targetStore && batch.sku === offer.sku) {
+          const quantity = batch.quantity + offer.quantity;
+          return {
+            ...batch,
+            quantity,
+            status: deriveBatchStatus(quantity, batch.minThreshold, batch.expiryDays),
+          };
+        }
+        return batch;
+      }));
+    }
+    setSurplusOffers((prev) =>
+      prev.map((entry) =>
+        entry.id === offerId
+          ? {
+              ...entry,
+              status: response === 'Accept' ? 'Accepted' : 'Declined',
+              respondedAt: new Date().toISOString(),
+            }
+          : entry
+      )
+    );
+    showToast(`Surplus offer ${response === 'Accept' ? 'accepted' : 'declined'}`);
+  };
+
   const handleAdvanceOrderStatus = (orderId: string) => {
     const nextStatusMap: Record<OrderStatus, OrderStatus> = {
       Pending: 'Approved',
+      Reviewed: 'Approved',
+      Modified: 'Approved',
       Approved: 'In Transit',
+      Dispatched: 'In Transit',
       'In Transit': 'Delivered',
       Delivered: 'Delivered',
     };
@@ -405,6 +581,7 @@ export default function App() {
         onSignOut={handleSignOut}
         inventory={inventory}
         orders={orders}
+        surplusOffers={surplusOffers}
         plans={plans}
         network={network}
         onAddBatch={handleAddBatch}
@@ -412,6 +589,11 @@ export default function App() {
         onApplyMarkdown={handleApplyMarkdown}
         onDeleteBatch={handleDeleteBatch}
         onCreateOrder={handleCreateOrder}
+        onCreateStoreOrder={handleCreateStoreOrder}
+        onModifyOrder={handleModifyOrder}
+        onPlannerReply={handlePlannerReply}
+        onSendSurplusOffers={handleSendSurplusOffers}
+        onRespondToSurplus={handleRespondToSurplus}
         onAdvanceOrderStatus={handleAdvanceOrderStatus}
         onUpdatePlanCases={handleUpdatePlanCases}
         onConvertPlanToOrder={handleConvertPlanToOrder}

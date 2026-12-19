@@ -1,0 +1,4813 @@
+ZERGRO
+Demand Planner Portal
+
+
+Planner Overview
+
+Nearby Map & Weather
+
+Demand Planner
+
+Product Graphs
+
+Purchase Orders
+Kavitha Sundaram
+
+ZERGRO Planning Workspace
+
+
+Demand Planner
+/
+Purchase Orders
+
+Purchase Orders
+Current simulation date
+
+2026-04-02
+
+Advance Day
+Simulation only. Review and execute intended actions before closing the day.
+
+Replenishment & Chain Purchase Orders
+Intelligence Engine simulation · 2026-04-02 · Last synced 12:23:53 pm
+
+Refresh orders
+Read-only simulation records. Approval and execution are handled by the AI Agents workflow. No real shipments or manual receipt confirmation.
+
+Recommendations
+
+31
+
+Created orders
+
+0
+
+Remaining units
+
+0
+
+Received units
+
+0
+
+Search PO, action, store or product...
+All
+Scheduled
+Partially received
+Received
+Tracking discrepancy
+Purchase Orders (0 of 0)
+No purchase orders created. An approved recommendation must be executed first.
+AI Replenishment Recommendations (31 of 31)
+Review AI Recommendations
+Recommendations are not purchase orders. Use the existing AI Agents approval controls below.
+
+Apple (P005) · S001
+Pending
+2026-04-02-A006-bc76bc2d
+
+41 units · ₹4,100.00 · ETA 2026-04-03
+
+Not Executed
+
+Bread (P002) · S004
+Pending
+2026-04-02-A007-687294bc
+
+68 units · ₹2,040.00 · ETA 2026-04-03
+
+Not Executed
+
+Milk (P001) · S004
+Pending
+2026-04-02-A008-e7d70480
+
+79 units · ₹1,975.00 · ETA 2026-04-03
+
+Not Executed
+
+Bread (P002) · S002
+Pending
+2026-04-02-A009-e19d69e0
+
+61 units · ₹1,830.00 · ETA 2026-04-03
+
+Not Executed
+
+Banana (P003) · S001
+Pending
+2026-04-02-A010-9de02fe6
+
+51 units · ₹1,530.00 · ETA 2026-04-03
+
+Not Executed
+
+Carrot (P009) · S004
+Pending
+2026-04-02-A011-a13dba0f
+
+44 units · ₹1,320.00 · ETA 2026-04-03
+
+Not Executed
+
+Banana (P003) · S004
+Pending
+2026-04-02-A012-9502e0fc
+
+48 units · ₹1,440.00 · ETA 2026-04-03
+
+Not Executed
+
+Yogurt (P006) · S001
+Pending
+2026-04-02-A013-5359a752
+
+52 units · ₹1,040.00 · ETA 2026-04-03
+
+Not Executed
+
+Tomato (P004) · S004
+Pending
+2026-04-02-A014-1ba77ec9
+
+44 units · ₹880.00 · ETA 2026-04-03
+
+Not Executed
+
+Apple (P005) · S002
+Pending
+2026-04-02-A015-523cf61b
+
+25 units · ₹2,500.00 · ETA 2026-04-03
+
+Not Executed
+
+Milk (P001) · S003
+Pending
+2026-04-02-A016-9f45f849
+
+49 units · ₹1,225.00 · ETA 2026-04-04
+
+Not Executed
+
+Tomato (P004) · S002
+Pending
+2026-04-02-A017-af171894
+
+33 units · ₹660.00 · ETA 2026-04-03
+
+Not Executed
+
+Bread (P002) · S003
+Pending
+2026-04-02-A018-212adc03
+
+36 units · ₹1,080.00 · ETA 2026-04-04
+
+Not Executed
+
+Tomato (P004) · S003
+Pending
+2026-04-02-A019-412547bd
+
+33 units · ₹660.00 · ETA 2026-04-04
+
+Not Executed
+
+Spinach (P007) · S001
+Pending
+2026-04-02-A020-b35d18f2
+
+33 units · ₹330.00 · ETA 2026-04-03
+
+Not Executed
+
+Apple (P005) · S003
+Pending
+2026-04-02-A021-b0b9b388
+
+19 units · ₹1,900.00 · ETA 2026-04-04
+
+Not Executed
+
+Banana (P003) · S003
+Pending
+2026-04-02-A022-fcf3d2c0
+
+31 units · ₹930.00 · ETA 2026-04-04
+
+Not Executed
+
+Spinach (P007) · S004
+Pending
+2026-04-02-A023-9a49a848
+
+31 units · ₹310.00 · ETA 2026-04-03
+
+Not Executed
+
+Carrot (P009) · S002
+Pending
+2026-04-02-A024-d6b0eb05
+
+25 units · ₹750.00 · ETA 2026-04-03
+
+Not Executed
+
+Spinach (P007) · S002
+Pending
+2026-04-02-A025-4a71c2a7
+
+28 units · ₹280.00 · ETA 2026-04-03
+
+Not Executed
+
+Strawberry (P008) · S001
+Pending
+2026-04-02-A026-d8c9d1c6
+
+19 units · ₹1,140.00 · ETA 2026-04-03
+
+Not Executed
+
+Mushroom (P010) · S001
+Pending
+2026-04-02-A027-a7f588a1
+
+21 units · ₹840.00 · ETA 2026-04-03
+
+Not Executed
+
+Mushroom (P010) · S002
+Pending
+2026-04-02-A028-53c2e113
+
+21 units · ₹840.00 · ETA 2026-04-03
+
+Not Executed
+
+Yogurt (P006) · S003
+Pending
+2026-04-02-A029-f71f039e
+
+28 units · ₹560.00 · ETA 2026-04-04
+
+Not Executed
+
+Mushroom (P010) · S004
+Pending
+2026-04-02-A030-1c78667c
+
+18 units · ₹720.00 · ETA 2026-04-03
+
+Not Executed
+
+Yogurt (P006) · S004
+Pending
+2026-04-02-A031-1a8dba49
+
+20 units · ₹400.00 · ETA 2026-04-03
+
+Not Executed
+
+Carrot (P009) · S003
+Pending
+2026-04-02-A032-27ce10c0
+
+15 units · ₹450.00 · ETA 2026-04-04
+
+Not Executed
+
+Spinach (P007) · S003
+Pending
+2026-04-02-A033-c22bc777
+
+17 units · ₹170.00 · ETA 2026-04-04
+
+Not Executed
+
+Strawberry (P008) · S003
+Pending
+2026-04-02-A034-e8d20234
+
+10 units · ₹600.00 · ETA 2026-04-04
+
+Not Executed
+
+Banana (P003) · S002
+Pending
+2026-04-02-A035-5c600cbd
+
+7 units · ₹210.00 · ETA 2026-04-03
+
+Not Executed
+
+Tomato (P004) · S001
+Pending
+2026-04-02-A036-28976176
+
+1 units · ₹20.00 · ETA 2026-04-03
+
+Not Executed
+
+AI decision support
+Intelligence Engine recommendations for Purchase Orders.
+
+Close
+ZERGRO AI decision support
+Six specialist agents analyze demand, freshness, inventory risk, replenishment, markdown and transfers. The Boss Agent optimizes their recommendations.
+
+Simulation mode
+
+Analysis uses the Intelligence Engine's historical dataset and simulated store inventory, not the existing dashboard's manually entered stock or weather selector. No inventory actions are executed by running this analysis.
+
+Run AI analysis
+Predicted demand (units)
+
+1,291
+
+Near-expiry units
+
+382
+
+Expected waste (units)
+
+83
+
+Expected stockouts (units)
+
+710
+
+Boss Agent · Optimization Plan
+
+36 recommendations
+
+Simulation date: 2026-04-02
+
+Evaluation horizon: 3 days
+
+Evaluated scenarios: 2,277
+
+Expiry-aware greedy multi-objective optimization
+
+Existing registered plan retrieved.
+
+Human approval required before execution.
+
+Expected plan impact
+Original planning snapshot; not realized outcomes.
+
+expected profit change
+17,691.5
+expected waste reduction
+58
+expected stockout reduction
+994
+utility gain
+0.1
+Inspection alerts: 0
+
+Human Approval Overview
+Recommendation governance and planner decisions
+
+Refresh
+Total Recommendations
+
+36
+
+Pending
+
+36
+
+Approved
+
+0
+
+Rejected
+
+0
+
+Modified
+
+0
+
+Executed
+
+0
+
+Inspection Required
+
+0
+
+Executed actions are included in the approved count. Modified and inspection-required counts may overlap with approval statuses. All actions belong to the simulation.
+
+Audit Trail
+36 events
+
+All
+Registered
+11/12/2026, 2:39:45 pm
+Tomato
+
+Action: 2026-04-02-A036-28976176
+
+Planner: System
+
+Revision: 1
+
+Highest feasible incremental utility among remaining candidates.
+
+View audit evidence
+Registered
+11/12/2026, 2:39:45 pm
+Banana
+
+Action: 2026-04-02-A035-5c600cbd
+
+Planner: System
+
+Revision: 1
+
+Highest feasible incremental utility among remaining candidates.
+
+View audit evidence
+Registered
+11/12/2026, 2:39:45 pm
+Strawberry
+
+Action: 2026-04-02-A034-e8d20234
+
+Planner: System
+
+Revision: 1
+
+Highest feasible incremental utility among remaining candidates.
+
+View audit evidence
+Registered
+11/12/2026, 2:39:45 pm
+Spinach
+
+Action: 2026-04-02-A033-c22bc777
+
+Planner: System
+
+Revision: 1
+
+Highest feasible incremental utility among remaining candidates.
+
+View audit evidence
+Registered
+11/12/2026, 2:39:45 pm
+Carrot
+
+Action: 2026-04-02-A032-27ce10c0
+
+Planner: System
+
+Revision: 1
+
+Highest feasible incremental utility among remaining candidates.
+
+View audit evidence
+View all 36 events
+Filter by store
+All stores
+Filter by product
+All products
+Demand Agent
+40 records
+Milk · P001
+
+S001
+
+Predicted demand
+54
+Historical average
+64.43
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Bread · P002
+
+S001
+
+Predicted demand
+57
+Historical average
+61.57
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Banana · P003
+
+S001
+
+Predicted demand
+46
+Historical average
+50.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Tomato · P004
+
+S001
+
+Predicted demand
+36
+Historical average
+37.57
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Apple · P005
+
+S001
+
+Predicted demand
+37
+Historical average
+32.43
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Yogurt · P006
+
+S001
+
+Predicted demand
+47
+Historical average
+48
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Spinach · P007
+
+S001
+
+Predicted demand
+30
+Historical average
+28.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Strawberry · P008
+
+S001
+
+Predicted demand
+17
+Historical average
+19.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Carrot · P009
+
+S001
+
+Predicted demand
+34
+Historical average
+34.71
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Mushroom · P010
+
+S001
+
+Predicted demand
+19
+Historical average
+15.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Milk · P001
+
+S002
+
+Predicted demand
+50
+Historical average
+49.86
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Bread · P002
+
+S002
+
+Predicted demand
+55
+Historical average
+43.86
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Banana · P003
+
+S002
+
+Predicted demand
+34
+Historical average
+37.57
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Tomato · P004
+
+S002
+
+Predicted demand
+30
+Historical average
+29.57
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Apple · P005
+
+S002
+
+Predicted demand
+22
+Historical average
+26
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Yogurt · P006
+
+S002
+
+Predicted demand
+38
+Historical average
+32.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Spinach · P007
+
+S002
+
+Predicted demand
+25
+Historical average
+23.43
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Strawberry · P008
+
+S002
+
+Predicted demand
+15
+Historical average
+14.71
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Carrot · P009
+
+S002
+
+Predicted demand
+22
+Historical average
+21.86
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Mushroom · P010
+
+S002
+
+Predicted demand
+19
+Historical average
+21.57
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Milk · P001
+
+S003
+
+Predicted demand
+44
+Historical average
+41.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Bread · P002
+
+S003
+
+Predicted demand
+32
+Historical average
+28.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Banana · P003
+
+S003
+
+Predicted demand
+28
+Historical average
+27.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Tomato · P004
+
+S003
+
+Predicted demand
+30
+Historical average
+23.86
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Apple · P005
+
+S003
+
+Predicted demand
+17
+Historical average
+18.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Yogurt · P006
+
+S003
+
+Predicted demand
+25
+Historical average
+23.43
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Spinach · P007
+
+S003
+
+Predicted demand
+15
+Historical average
+13.86
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Strawberry · P008
+
+S003
+
+Predicted demand
+9
+Historical average
+9.71
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Carrot · P009
+
+S003
+
+Predicted demand
+18
+Historical average
+16.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Mushroom · P010
+
+S003
+
+Predicted demand
+12
+Historical average
+13.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Milk · P001
+
+S004
+
+Predicted demand
+71
+Historical average
+70.29
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Bread · P002
+
+S004
+
+Predicted demand
+61
+Historical average
+59.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Banana · P003
+
+S004
+
+Predicted demand
+43
+Historical average
+42.86
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Tomato · P004
+
+S004
+
+Predicted demand
+40
+Historical average
+32.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Apple · P005
+
+S004
+
+Predicted demand
+24
+Historical average
+23.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Yogurt · P006
+
+S004
+
+Predicted demand
+33
+Historical average
+36
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Spinach · P007
+
+S004
+
+Predicted demand
+28
+Historical average
+31.43
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Strawberry · P008
+
+S004
+
+Predicted demand
+18
+Historical average
+16.57
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Carrot · P009
+
+S004
+
+Predicted demand
+40
+Historical average
+39.14
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Mushroom · P010
+
+S004
+
+Predicted demand
+16
+Historical average
+20.71
+Model MAE
+9.7
+Model WAPE (%)
+28.82
+Temperature (°C)
+32
+Freshness Agent
+40 records
+Milk · P001
+
+S001
+
+Inventory
+86
+Freshness (%)
+20
+Near expiry
+86
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Bread · P002
+
+S001
+
+Inventory
+85
+Freshness (%)
+33.33
+Near expiry
+85
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Banana · P003
+
+S001
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Tomato · P004
+
+S001
+
+Inventory
+75
+Freshness (%)
+50.44
+Near expiry
+0
+Risk level
+Moderate
+Assessment method
+hybrid
+Inspection required
+No
+Apple · P005
+
+S001
+
+Inventory
+4
+Freshness (%)
+85.71
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Yogurt · P006
+
+S001
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Spinach · P007
+
+S001
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Strawberry · P008
+
+S001
+
+Inventory
+1
+Freshness (%)
+50
+Near expiry
+1
+Risk level
+High
+Assessment method
+rule_based
+Inspection required
+No
+Carrot · P009
+
+S001
+
+Inventory
+102
+Freshness (%)
+73.92
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Mushroom · P010
+
+S001
+
+Inventory
+12
+Freshness (%)
+20
+Near expiry
+12
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Milk · P001
+
+S002
+
+Inventory
+50
+Freshness (%)
+24
+Near expiry
+45
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Bread · P002
+
+S002
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Banana · P003
+
+S002
+
+Inventory
+65
+Freshness (%)
+60
+Near expiry
+0
+Risk level
+Moderate
+Assessment method
+hybrid
+Inspection required
+No
+Tomato · P004
+
+S002
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Apple · P005
+
+S002
+
+Inventory
+1
+Freshness (%)
+85.71
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Yogurt · P006
+
+S002
+
+Inventory
+95
+Freshness (%)
+74.63
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Spinach · P007
+
+S002
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Strawberry · P008
+
+S002
+
+Inventory
+41
+Freshness (%)
+50
+Near expiry
+41
+Risk level
+High
+Assessment method
+rule_based
+Inspection required
+No
+Carrot · P009
+
+S002
+
+Inventory
+9
+Freshness (%)
+50
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Mushroom · P010
+
+S002
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Milk · P001
+
+S003
+
+Inventory
+49
+Freshness (%)
+60
+Near expiry
+0
+Risk level
+Moderate
+Assessment method
+rule_based
+Inspection required
+No
+Bread · P002
+
+S003
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Banana · P003
+
+S003
+
+Inventory
+22
+Freshness (%)
+40
+Near expiry
+22
+Risk level
+High
+Assessment method
+hybrid
+Inspection required
+No
+Tomato · P004
+
+S003
+
+Inventory
+12
+Freshness (%)
+16.67
+Near expiry
+12
+Risk level
+Critical
+Assessment method
+hybrid
+Inspection required
+No
+Apple · P005
+
+S003
+
+Inventory
+34
+Freshness (%)
+85.71
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Yogurt · P006
+
+S003
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Spinach · P007
+
+S003
+
+Inventory
+2
+Freshness (%)
+33.33
+Near expiry
+2
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Strawberry · P008
+
+S003
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Carrot · P009
+
+S003
+
+Inventory
+41
+Freshness (%)
+72.2
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Mushroom · P010
+
+S003
+
+Inventory
+24
+Freshness (%)
+20
+Near expiry
+24
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Milk · P001
+
+S004
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Bread · P002
+
+S004
+
+Inventory
+28
+Freshness (%)
+33.33
+Near expiry
+28
+Risk level
+Critical
+Assessment method
+rule_based
+Inspection required
+No
+Banana · P003
+
+S004
+
+Inventory
+24
+Freshness (%)
+20
+Near expiry
+24
+Risk level
+Critical
+Assessment method
+hybrid
+Inspection required
+No
+Tomato · P004
+
+S004
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Apple · P005
+
+S004
+
+Inventory
+109
+Freshness (%)
+80.21
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Yogurt · P006
+
+S004
+
+Inventory
+50
+Freshness (%)
+58.6
+Near expiry
+0
+Risk level
+Low
+Assessment method
+rule_based
+Inspection required
+No
+Spinach · P007
+
+S004
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Strawberry · P008
+
+S004
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Carrot · P009
+
+S004
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Mushroom · P010
+
+S004
+
+Inventory
+0
+Freshness (%)
+Not available
+Near expiry
+0
+Risk level
+No Stock
+Assessment method
+rule_based
+Inspection required
+No
+Inventory Risk Agent
+40 records
+Milk · P001
+
+S001
+
+Expected stockout
+0
+Expected waste
+32
+Excess inventory
+0
+Coverage (days)
+1.59
+Risk types
+Urgent Waste Risk
+Bread · P002
+
+S001
+
+Expected stockout
+0
+Expected waste
+28
+Excess inventory
+0
+Coverage (days)
+1.49
+Risk types
+Urgent Waste Risk
+Banana · P003
+
+S001
+
+Expected stockout
+46
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Tomato · P004
+
+S001
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+3
+Coverage (days)
+2.08
+Risk types
+Excess Inventory
+Apple · P005
+
+S001
+
+Expected stockout
+33
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.11
+Risk types
+Stockout Risk
+Yogurt · P006
+
+S001
+
+Expected stockout
+47
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Spinach · P007
+
+S001
+
+Expected stockout
+30
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Strawberry · P008
+
+S001
+
+Expected stockout
+16
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.06
+Risk types
+Stockout Risk
+Carrot · P009
+
+S001
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+34
+Coverage (days)
+3
+Risk types
+Excess Inventory
+Mushroom · P010
+
+S001
+
+Expected stockout
+7
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.63
+Risk types
+Stockout Risk
+Milk · P001
+
+S002
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+1
+Risk types
+Healthy Inventory
+Bread · P002
+
+S002
+
+Expected stockout
+55
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Banana · P003
+
+S002
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+1.91
+Risk types
+Healthy Inventory
+Tomato · P004
+
+S002
+
+Expected stockout
+30
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Apple · P005
+
+S002
+
+Expected stockout
+21
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.05
+Risk types
+Stockout Risk
+Yogurt · P006
+
+S002
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+19
+Coverage (days)
+2.5
+Risk types
+Excess Inventory
+Spinach · P007
+
+S002
+
+Expected stockout
+25
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Strawberry · P008
+
+S002
+
+Expected stockout
+0
+Expected waste
+11
+Excess inventory
+11
+Coverage (days)
+2.73
+Risk types
+Urgent Waste Risk, Excess Inventory
+Carrot · P009
+
+S002
+
+Expected stockout
+13
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.41
+Risk types
+Stockout Risk
+Mushroom · P010
+
+S002
+
+Expected stockout
+19
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Milk · P001
+
+S003
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+1.11
+Risk types
+Healthy Inventory
+Bread · P002
+
+S003
+
+Expected stockout
+32
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Banana · P003
+
+S003
+
+Expected stockout
+6
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.79
+Risk types
+Stockout Risk
+Tomato · P004
+
+S003
+
+Expected stockout
+18
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.4
+Risk types
+Stockout Risk
+Apple · P005
+
+S003
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+2
+Risk types
+Healthy Inventory
+Yogurt · P006
+
+S003
+
+Expected stockout
+25
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Spinach · P007
+
+S003
+
+Expected stockout
+13
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.13
+Risk types
+Stockout Risk
+Strawberry · P008
+
+S003
+
+Expected stockout
+9
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Carrot · P009
+
+S003
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+5
+Coverage (days)
+2.28
+Risk types
+Excess Inventory
+Mushroom · P010
+
+S003
+
+Expected stockout
+0
+Expected waste
+12
+Excess inventory
+0
+Coverage (days)
+2
+Risk types
+Urgent Waste Risk
+Milk · P001
+
+S004
+
+Expected stockout
+71
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Bread · P002
+
+S004
+
+Expected stockout
+33
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.46
+Risk types
+Stockout Risk
+Banana · P003
+
+S004
+
+Expected stockout
+19
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0.56
+Risk types
+Stockout Risk
+Tomato · P004
+
+S004
+
+Expected stockout
+40
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Apple · P005
+
+S004
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+61
+Coverage (days)
+4.54
+Risk types
+Excess Inventory
+Yogurt · P006
+
+S004
+
+Expected stockout
+0
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+1.52
+Risk types
+Healthy Inventory
+Spinach · P007
+
+S004
+
+Expected stockout
+28
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Strawberry · P008
+
+S004
+
+Expected stockout
+18
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Carrot · P009
+
+S004
+
+Expected stockout
+40
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Mushroom · P010
+
+S004
+
+Expected stockout
+16
+Expected waste
+0
+Excess inventory
+0
+Coverage (days)
+0
+Risk types
+Stockout Risk
+Replenishment Agent
+40 records
+Milk · P001
+
+S001
+
+Recommended quantity
+60
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,500
+Recommendation
+Replenishment
+Bread · P002
+
+S001
+
+Recommended quantity
+63
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,890
+Recommendation
+Replenishment
+Banana · P003
+
+S001
+
+Recommended quantity
+51
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,530
+Recommendation
+Replenishment
+Tomato · P004
+
+S001
+
+Recommended quantity
+1
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+20
+Recommendation
+Replenishment
+Apple · P005
+
+S001
+
+Recommended quantity
+41
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+4,100
+Recommendation
+Replenishment
+Yogurt · P006
+
+S001
+
+Recommended quantity
+52
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,040
+Recommendation
+Replenishment
+Spinach · P007
+
+S001
+
+Recommended quantity
+33
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+330
+Recommendation
+Replenishment
+Strawberry · P008
+
+S001
+
+Recommended quantity
+19
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,140
+Recommendation
+Replenishment
+Carrot · P009
+
+S001
+
+Recommended quantity
+0
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+0
+Recommendation
+No Order
+Mushroom · P010
+
+S001
+
+Recommended quantity
+21
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+840
+Recommendation
+Replenishment
+Milk · P001
+
+S002
+
+Recommended quantity
+55
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,375
+Recommendation
+Replenishment
+Bread · P002
+
+S002
+
+Recommended quantity
+61
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,830
+Recommendation
+Replenishment
+Banana · P003
+
+S002
+
+Recommended quantity
+7
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+210
+Recommendation
+Replenishment
+Tomato · P004
+
+S002
+
+Recommended quantity
+33
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+660
+Recommendation
+Replenishment
+Apple · P005
+
+S002
+
+Recommended quantity
+25
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+2,500
+Recommendation
+Replenishment
+Yogurt · P006
+
+S002
+
+Recommended quantity
+0
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+0
+Recommendation
+No Order
+Spinach · P007
+
+S002
+
+Recommended quantity
+28
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+280
+Recommendation
+Replenishment
+Strawberry · P008
+
+S002
+
+Recommended quantity
+0
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+0
+Recommendation
+No Order
+Carrot · P009
+
+S002
+
+Recommended quantity
+25
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+750
+Recommendation
+Replenishment
+Mushroom · P010
+
+S002
+
+Recommended quantity
+21
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+840
+Recommendation
+Replenishment
+Milk · P001
+
+S003
+
+Recommended quantity
+49
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+1,225
+Recommendation
+Replenishment
+Bread · P002
+
+S003
+
+Recommended quantity
+36
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+1,080
+Recommendation
+Replenishment
+Banana · P003
+
+S003
+
+Recommended quantity
+31
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+930
+Recommendation
+Replenishment
+Tomato · P004
+
+S003
+
+Recommended quantity
+33
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+660
+Recommendation
+Replenishment
+Apple · P005
+
+S003
+
+Recommended quantity
+19
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+1,900
+Recommendation
+Replenishment
+Yogurt · P006
+
+S003
+
+Recommended quantity
+28
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+560
+Recommendation
+Replenishment
+Spinach · P007
+
+S003
+
+Recommended quantity
+17
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+170
+Recommendation
+Replenishment
+Strawberry · P008
+
+S003
+
+Recommended quantity
+10
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+600
+Recommendation
+Replenishment
+Carrot · P009
+
+S003
+
+Recommended quantity
+15
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+450
+Recommendation
+Replenishment
+Mushroom · P010
+
+S003
+
+Recommended quantity
+14
+Arrival date
+2026-04-04
+Lead time (days)
+2
+Purchase cost (₹)
+560
+Recommendation
+Replenishment
+Milk · P001
+
+S004
+
+Recommended quantity
+79
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,975
+Recommendation
+Replenishment
+Bread · P002
+
+S004
+
+Recommended quantity
+68
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+2,040
+Recommendation
+Replenishment
+Banana · P003
+
+S004
+
+Recommended quantity
+48
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,440
+Recommendation
+Replenishment
+Tomato · P004
+
+S004
+
+Recommended quantity
+44
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+880
+Recommendation
+Replenishment
+Apple · P005
+
+S004
+
+Recommended quantity
+0
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+0
+Recommendation
+No Order
+Yogurt · P006
+
+S004
+
+Recommended quantity
+20
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+400
+Recommendation
+Replenishment
+Spinach · P007
+
+S004
+
+Recommended quantity
+31
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+310
+Recommendation
+Replenishment
+Strawberry · P008
+
+S004
+
+Recommended quantity
+20
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,200
+Recommendation
+Replenishment
+Carrot · P009
+
+S004
+
+Recommended quantity
+44
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+1,320
+Recommendation
+Replenishment
+Mushroom · P010
+
+S004
+
+Recommended quantity
+18
+Arrival date
+2026-04-03
+Lead time (days)
+1
+Purchase cost (₹)
+720
+Recommendation
+Replenishment
+Markdown Agent
+40 records
+Milk · P001
+
+S001
+
+Discount (%)
+20
+New price (₹)
+25.6
+Waste reduction
+16
+Profit change (₹)
+64
+Recommendation
+Markdown
+Bread · P002
+
+S001
+
+Discount (%)
+30
+New price (₹)
+31.5
+Waste reduction
+26
+Profit change (₹)
+49.5
+Recommendation
+Markdown
+Banana · P003
+
+S001
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Tomato · P004
+
+S001
+
+Discount (%)
+0
+New price (₹)
+35
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Apple · P005
+
+S001
+
+Discount (%)
+0
+New price (₹)
+150
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Yogurt · P006
+
+S001
+
+Discount (%)
+0
+New price (₹)
+30
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Spinach · P007
+
+S001
+
+Discount (%)
+0
+New price (₹)
+20
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Strawberry · P008
+
+S001
+
+Discount (%)
+0
+New price (₹)
+90
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Carrot · P009
+
+S001
+
+Discount (%)
+0
+New price (₹)
+50
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Mushroom · P010
+
+S001
+
+Discount (%)
+0
+New price (₹)
+60
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Milk · P001
+
+S002
+
+Discount (%)
+0
+New price (₹)
+32
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Bread · P002
+
+S002
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Banana · P003
+
+S002
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Tomato · P004
+
+S002
+
+Discount (%)
+0
+New price (₹)
+35
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Apple · P005
+
+S002
+
+Discount (%)
+0
+New price (₹)
+150
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Yogurt · P006
+
+S002
+
+Discount (%)
+0
+New price (₹)
+30
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Spinach · P007
+
+S002
+
+Discount (%)
+0
+New price (₹)
+20
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Strawberry · P008
+
+S002
+
+Discount (%)
+30
+New price (₹)
+63
+Waste reduction
+7
+Profit change (₹)
+36
+Recommendation
+Markdown
+Carrot · P009
+
+S002
+
+Discount (%)
+0
+New price (₹)
+50
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Mushroom · P010
+
+S002
+
+Discount (%)
+0
+New price (₹)
+60
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Milk · P001
+
+S003
+
+Discount (%)
+0
+New price (₹)
+32
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Bread · P002
+
+S003
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Banana · P003
+
+S003
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Tomato · P004
+
+S003
+
+Discount (%)
+0
+New price (₹)
+35
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Apple · P005
+
+S003
+
+Discount (%)
+0
+New price (₹)
+150
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Yogurt · P006
+
+S003
+
+Discount (%)
+0
+New price (₹)
+30
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Spinach · P007
+
+S003
+
+Discount (%)
+0
+New price (₹)
+20
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Strawberry · P008
+
+S003
+
+Discount (%)
+0
+New price (₹)
+90
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Carrot · P009
+
+S003
+
+Discount (%)
+0
+New price (₹)
+50
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Mushroom · P010
+
+S003
+
+Discount (%)
+30
+New price (₹)
+42
+Waste reduction
+5
+Profit change (₹)
+-6
+Recommendation
+Markdown
+Milk · P001
+
+S004
+
+Discount (%)
+0
+New price (₹)
+32
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Bread · P002
+
+S004
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Banana · P003
+
+S004
+
+Discount (%)
+0
+New price (₹)
+45
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Tomato · P004
+
+S004
+
+Discount (%)
+0
+New price (₹)
+35
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Apple · P005
+
+S004
+
+Discount (%)
+0
+New price (₹)
+150
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Yogurt · P006
+
+S004
+
+Discount (%)
+0
+New price (₹)
+30
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Spinach · P007
+
+S004
+
+Discount (%)
+0
+New price (₹)
+20
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Strawberry · P008
+
+S004
+
+Discount (%)
+0
+New price (₹)
+90
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Carrot · P009
+
+S004
+
+Discount (%)
+0
+New price (₹)
+50
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Mushroom · P010
+
+S004
+
+Discount (%)
+0
+New price (₹)
+60
+Waste reduction
+0
+Profit change (₹)
+0
+Recommendation
+No Markdown
+Transfer Agent
+3 records
+Strawberry · P008
+
+S002 → S004
+
+Source store
+S002
+Destination store
+S004
+Transfer quantity
+11
+Waste reduction
+11
+Stockout reduction
+11
+Profit change (₹)
+968
+Strawberry · P008
+
+S002 → S001
+
+Source store
+S002
+Destination store
+S001
+Transfer quantity
+11
+Waste reduction
+11
+Stockout reduction
+11
+Profit change (₹)
+968
+Strawberry · P008
+
+S002 → S003
+
+Source store
+S002
+Destination store
+S003
+Transfer quantity
+9
+Waste reduction
+9
+Stockout reduction
+9
+Profit change (₹)
+792
+Selected recommendations (36)
+Markdown — Bread
+Pending
+S001
+
+Discount: 30%
+
+Expected profit change (₹)
+
+49.5
+
+Waste reduction (units)
+
+26
+
+Stockout reduction (units)
+
+0
+
+Urgent expiry rescue under conservative demand.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Markdown — Milk
+Pending
+S001
+
+Discount: 20%
+
+Expected profit change (₹)
+
+64
+
+Waste reduction (units)
+
+16
+
+Stockout reduction (units)
+
+0
+
+Urgent expiry rescue under conservative demand.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Transfer — Strawberry
+Pending
+S002 → S004
+
+Quantity: 11 units
+
+Expected profit change (₹)
+
+968
+
+Waste reduction (units)
+
+11
+
+Stockout reduction (units)
+
+11
+
+Urgent expiry rescue under conservative demand.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Markdown — Milk
+Pending
+S002
+
+Discount: 10%
+
+Expected profit change (₹)
+
+-160
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+0
+
+Urgent expiry rescue under conservative demand.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Markdown — Mushroom
+Pending
+S003
+
+Discount: 30%
+
+Expected profit change (₹)
+
+-6
+
+Waste reduction (units)
+
+5
+
+Stockout reduction (units)
+
+0
+
+Urgent expiry rescue under conservative demand.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Apple
+Pending
+S001
+
+Quantity: 41 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+2,050
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+41
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Bread
+Pending
+S004
+
+Quantity: 68 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+1,020
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+68
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Milk
+Pending
+S004
+
+Quantity: 79 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+553
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+79
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Bread
+Pending
+S002
+
+Quantity: 61 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+915
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+61
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Banana
+Pending
+S001
+
+Quantity: 51 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+765
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+51
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Carrot
+Pending
+S004
+
+Quantity: 44 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+880
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+44
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Banana
+Pending
+S004
+
+Quantity: 48 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+720
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+48
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Yogurt
+Pending
+S001
+
+Quantity: 52 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+520
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+52
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Tomato
+Pending
+S004
+
+Quantity: 44 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+660
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+44
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Apple
+Pending
+S002
+
+Quantity: 25 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+1,250
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+25
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Milk
+Pending
+S003
+
+Quantity: 49 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+308
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+44
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Tomato
+Pending
+S002
+
+Quantity: 33 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+495
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+33
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Bread
+Pending
+S003
+
+Quantity: 36 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+480
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+32
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Tomato
+Pending
+S003
+
+Quantity: 33 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+450
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+30
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Spinach
+Pending
+S001
+
+Quantity: 33 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+330
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+33
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Apple
+Pending
+S003
+
+Quantity: 19 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+850
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+17
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Banana
+Pending
+S003
+
+Quantity: 31 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+420
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+28
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Spinach
+Pending
+S004
+
+Quantity: 31 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+310
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+31
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Carrot
+Pending
+S002
+
+Quantity: 25 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+500
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+25
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Spinach
+Pending
+S002
+
+Quantity: 28 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+280
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+28
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Strawberry
+Pending
+S001
+
+Quantity: 19 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+570
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+19
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Mushroom
+Pending
+S001
+
+Quantity: 21 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+420
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+21
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Mushroom
+Pending
+S002
+
+Quantity: 21 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+420
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+21
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Yogurt
+Pending
+S003
+
+Quantity: 28 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+250
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+25
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Mushroom
+Pending
+S004
+
+Quantity: 18 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+360
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+18
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Yogurt
+Pending
+S004
+
+Quantity: 20 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+200
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+20
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Carrot
+Pending
+S003
+
+Quantity: 15 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+260
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+13
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Spinach
+Pending
+S003
+
+Quantity: 17 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+150
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+15
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Strawberry
+Pending
+S003
+
+Quantity: 10 units
+
+Arrival: 2026-04-04
+
+Expected profit change (₹)
+
+270
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+9
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Banana
+Pending
+S002
+
+Quantity: 7 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+105
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+7
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+Replenishment — Tomato
+Pending
+S001
+
+Quantity: 1 units
+
+Arrival: 2026-04-03
+
+Expected profit change (₹)
+
+15
+
+Waste reduction (units)
+
+0
+
+Stockout reduction (units)
+
+1
+
+Highest feasible incremental utility among remaining candidates.
+
+Execution status: Not Executed
+
+Explain with AI
+Human Approval Workflow
+Revision 1
+Approval status
+
+Pending
+
+Execution status
+
+Not Executed
+
+Approve
+Modify
+Reject
+Execute
+All predictions and expected impacts are simulation estimates. Freshness assessment is not food-safety certification. Verify product condition before action.
